@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Solive OG</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; background: #10101C; }
+  .card { position: relative; width: 1200px; height: 630px; overflow: hidden; color: #F5F3FF; font-family: 'Cormorant Garamond', 'Hoefler Text', Baskerville, Georgia, serif; }
+  .room { position: absolute; inset: -20px; background: url(/img/solumi/room.jpg) center / cover; filter: blur(3px) saturate(1.05); }
+  .shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(16, 16, 28, .93) 0%, rgba(16, 16, 28, .82) 38%, rgba(16, 16, 28, .35) 62%, rgba(16, 16, 28, .15) 100%); }
+  .solumi { position: absolute; right: 0; top: 0; width: 630px; height: 630px; background: url(/img/solumi/idle.jpg) center / cover;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 28%); mask-image: linear-gradient(90deg, transparent 0%, #000 28%); }
+  .copy { position: absolute; left: 84px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; gap: 22px; }
+  .logo { width: 430px; height: auto; display: block; filter: drop-shadow(0 6px 24px rgba(167, 139, 250, .35)); }
+  .slogan { font-size: 50px; line-height: 1.12; font-style: italic; letter-spacing: .2px; max-width: 470px; }
+  .meet { font-family: -apple-system, 'Helvetica Neue', sans-serif; font-size: 20px; letter-spacing: .12em; text-transform: uppercase; color: #C4B5FD; }
+  .meet b { color: #D8B878; font-weight: 600; }
+  .rule { width: 64px; height: 2px; background: linear-gradient(90deg, #D8B878, transparent); }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="room"></div>
+  <div class="shade"></div>
+  <div class="solumi"></div>
+  <div class="copy">
+    <img class="logo" src="/img/brand/star.svg" alt="Solive">
+    <div class="rule"></div>
+    <p class="slogan">Bring Characters<br>to Life.</p>
+    <p class="meet">Meet <b>Solumi</b> · ソルミ · 솔루미</p>
+  </div>
+</div>
+</body>
+</html>

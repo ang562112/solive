@@ -1,0 +1,32 @@
+{
+  "name": "solive",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Solive — Bring Characters to Life. Character rooms, AI voice chat and devnet tUSDC sales with automatic revenue splits.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "test": "node --test test/",
+    "build": "node build.mjs",
+    "dev": "wrangler dev --port 4400 --local --persist-to ${SOLIVE_STATE:-.wrangler/state-4400}",
+    "db:local": "wrangler d1 migrations apply solive --local --persist-to ${SOLIVE_STATE:-.wrangler/state-4400}",
+    "db:remote": "wrangler d1 migrations apply solive --remote",
+    "seed:local": "node scripts/seed-sql.mjs --out .wrangler/seed.sql && wrangler d1 execute solive --local --persist-to ${SOLIVE_STATE:-.wrangler/state-4400} --file .wrangler/seed.sql",
+    "seed:remote": "node scripts/seed-sql.mjs --out .wrangler/seed.sql && wrangler d1 execute solive --remote --file .wrangler/seed.sql",
+    "deploy": "npm run build && wrangler deploy",
+    "e2e:pay": "node scripts/e2e-pay.mjs"
+  },
+  "dependencies": {
+    "@solana-program/memo": "^0.16.0",
+    "@solana-program/system": "^0.16.0",
+    "@solana-program/token": "^0.18.0",
+    "@solana/kit": "^8.6.0",
+    "@wallet-standard/app": "^1.1.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "wrangler": "^4.171.0"
+  }
+}

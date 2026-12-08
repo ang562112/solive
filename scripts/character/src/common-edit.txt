@@ -1,0 +1,3 @@
+Use your built-in image generation tool to edit the reference image and output exactly ONE image. Do not write code or files. When the image is generated, reply only "done".
+
+The reference is one frame of a talking-character animation. Keep EVERYTHING identical to the reference: same square framing and camera, the same head position, size and angle, the same hair and bangs, the gradient hair clip, the star earrings, the white blouse and collar, the navy bow tie and brooch, the detached sleeves, lighting, colors, art style and the blurred background. Change ONLY what is described below.

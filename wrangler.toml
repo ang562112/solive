@@ -1,0 +1,49 @@
+# Solive — Bring Characters to Life. One Worker: static pages from ./public, JSON API under /api/*.
+# devnet only. Public values live in [vars]; secrets never go in this file:
+#   local: .dev.vars (git-ignored)   deployed: Worker secrets, value piped on stdin to `npx wrangler secret put <NAME>`
+#   PLATFORM_SECRET · SESSION_SECRET · IP_SALT · DGRID_API_KEY · ELEVENLABS_API_KEY · ELEVENLABS_VOICE_ID · RPC_URL
+#   (DEMO_BUYER_SECRET · CREATOR_*_SECRET are for local scripts and e2e only and are never uploaded)
+# RPC_URL is not in [vars]: the deployed Worker gets it as a secret (a devnet RPC that accepts Workers requests; the URL
+# carries a provider key), and a [vars] entry with the same name would clash with that secret. Without it the code
+# falls back to the public devnet RPC, which refuses requests from Workers (CF-Worker header → 403). Locally,
+# `wrangler dev` reads RPC_URL from .dev.vars.
+# Deployed 2026-12-07: https://solive.pokkilab.workers.dev
+name = "solive"
+main = "src/worker/index.js"
+compatibility_date = "2026-12-01"
+# Only the one workers.dev address; no per-version preview addresses (an old version would stay reachable there,
+# with the same D1 · KV · secrets).
+workers_dev = true
+preview_urls = false
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+
+# Schema: migrations/ (npm run db:local | db:remote). Seed: npm run seed:local | seed:remote.
+[[d1_databases]]
+binding = "DB"
+database_name = "solive"
+database_id = "3232fbf5-fa7f-444f-877b-804184a7e479"
+migrations_dir = "migrations"
+
+# Purchased original files, key files/<productId>/<name> (scripts/put-files.mjs). Only owners can download.
+[[kv_namespaces]]
+binding = "FILES"
+id = "a3d8c877b54e44a4a145fdf1f6b073a6"
+
+# Logs and traces stay off: a trace records sub-request URLs, and the RPC URL carries a provider key (ruling R36).
+[observability]
+enabled = false
+
+[vars]
+CLUSTER = "devnet"
+# Public addresses, filled by scripts/devnet-setup.mjs (Task 2).
+MINT = "9GpKKBCjU38qbj48tAzmA4zoDcaLhWWqKFu5ddxCqwj9"
+PLATFORM_ADDR = "EuNuPKLVmwy6oFmb1C9gDuKdkiHS3newjmKHkeXdany1"
+# test USDC 받기 상한(KST 하루, 정수 1~1000): 같은 네트워크(IP)당 · 사이트 전체. 데모 날 행사장 Wi-Fi 처럼 한 IP 를 여럿이 쓰면 올린 뒤 deploy.
+FAUCET_PER_VISITOR = "3"
+FAUCET_SITE_PER_DAY = "100"
+# 이름 보이스(맞춤 보이스) 하루 상한(KST, 정수 1~1000, 판정 R47): 결제마다 목소리 호출이 한 번 돈다. 넘으면 결제 전에 429.
+NAME_VOICE_PER_DAY = "30"

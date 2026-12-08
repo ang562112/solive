@@ -1,0 +1,512 @@
+/* Landing (#/) — Task 12. Every class here starts with "landing" (or sits under .landing__stage), so nothing leaks
+   into other pages; brand colours only (the six variables in styles.css).
+   Header height per width (R18): 68px above 1080px, 103px for 481–1080px, 95px at phone width. */
+
+.page--landing { --landing-head: 68px; }
+@media (max-width: 1080px) { .page--landing { --landing-head: 103px; } }
+@media (max-width: 480px) { .page--landing { --landing-head: 95px; } }
+
+main.page.page--landing { padding-bottom: 40px; }
+
+.landing { overflow-x: clip; }
+/* Korean breaks between words, not inside them (Japanese keeps its normal breaking) */
+html:lang(ko) .landing { word-break: keep-all; overflow-wrap: break-word; }
+/* Japanese headings: break at phrase boundaries where the browser can (Chrome), not in the middle of a word */
+html:lang(ja) :is(.landing-sec__title, .landing-step__line, .landing-hero__line, .landing-foot__hint) { word-break: auto-phrase; }
+html:lang(ko) .landing-sec__kicker, html:lang(ja) .landing-sec__kicker,
+html:lang(ko) .landing-split__label, html:lang(ja) .landing-split__label { letter-spacing: 0.06em; }
+
+/* ── hero ── */
+
+.landing-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 64px);
+  min-height: calc(100svh - var(--landing-head) - 56px);
+  padding-block: 8px 24px;
+}
+
+.landing-hero__copy { position: relative; z-index: 2; }
+
+.landing-hero__title {
+  font-size: clamp(46px, 5.6vw, 84px);
+  line-height: 0.98;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+.landing-hero__title em {
+  display: block;
+  font-style: italic;
+  color: var(--gold);
+  text-shadow: 0 0 38px color-mix(in srgb, var(--gold) 28%, transparent);
+}
+
+.landing-hero__line {
+  margin: clamp(18px, 2.4vw, 28px) 0 clamp(26px, 3vw, 38px);
+  max-width: 30em;
+  font-size: clamp(16px, 1.45vw, 19px);
+  color: color-mix(in srgb, var(--text) 74%, transparent);
+}
+
+.landing-hero__actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.landing-btn { min-height: 52px; padding: 0 26px; border-radius: 16px; font-size: 16px; }
+
+.landing-hero__visual {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 22px;
+  padding: 26px 16px 6px; /* room for the frame line (13px outside the window) */
+}
+/* the boutique, faint behind the window */
+.landing-hero__visual::before {
+  content: "";
+  position: absolute;
+  inset: -8% 0 -8% -34%; /* not past the content edge: .landing clips sideways overflow, which would cut a hard line */
+  z-index: 0;
+  background: url("/img/solumi/room.jpg") 62% 50% / cover no-repeat;
+  opacity: 0.26;
+  -webkit-mask-image: radial-gradient(closest-side, black 30%, transparent 100%);
+  mask-image: radial-gradient(closest-side, black 30%, transparent 100%);
+  pointer-events: none;
+}
+.landing-hero__halo {
+  position: absolute;
+  z-index: 0;
+  top: 8%;
+  width: min(118%, 640px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--primary) 30%, transparent), transparent 64%);
+  pointer-events: none;
+}
+
+/* the window: an arched frame with a gold hairline */
+.landing-hero__window {
+  --arch: 50% 50% 26px 26px / 36% 36% 26px 26px;
+  position: relative;
+  z-index: 1;
+  width: min(100%, 460px, calc((100svh - var(--landing-head) - 190px) * 0.8));
+  min-width: 260px;
+  aspect-ratio: 4 / 5;
+}
+.landing-hero__window::before {
+  content: "";
+  position: absolute;
+  inset: -13px;
+  border-radius: var(--arch);
+  border: 1px solid color-mix(in srgb, var(--gold) 46%, transparent);
+  box-shadow: inset 0 0 0 5px color-mix(in srgb, var(--bg) 40%, transparent);
+  pointer-events: none;
+}
+.landing__stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: var(--arch);
+  background:
+    radial-gradient(120% 80% at 50% 10%, color-mix(in srgb, var(--secondary) 40%, var(--surface)), var(--surface));
+  box-shadow:
+    0 40px 90px -40px color-mix(in srgb, var(--primary) 60%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--primary) 26%, transparent);
+}
+.landing__stage .avatar { --avatar-focus-y: 18%; }
+/* the fixed stage label: bottom centre (the arch would clip the top corners). It never runs past the stage: when the
+   stage is narrower than the label (Japanese on a 360px phone, a short landscape screen) it wraps to two lines,
+   14px clear of both sides — so the 26px bottom corners of the arch never cut it. */
+.landing__stage .avatar__tag {
+  top: auto !important;
+  left: 50% !important;
+  bottom: 16px;
+  transform: translateX(-50%);
+  box-sizing: border-box;
+  width: max-content;
+  max-width: calc(100% - 28px);
+  justify-content: center;
+  text-align: center;
+  text-wrap: pretty; /* Japanese breaks after the "·" ("…アニメーション · / Live2Dでは…"); balance put it first on line two */
+  border-radius: 14px; /* a pill on one line, a rounded box on two */
+  background: color-mix(in srgb, var(--bg) 62%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+html:lang(ja) .landing__stage .avatar__tag { word-break: auto-phrase; }
+
+/* three small stars around the frame (outside the stage, so they never change its pixels) */
+.landing-twinkle {
+  position: absolute;
+  z-index: 2;
+  display: block;
+  color: var(--gold);
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--gold) 70%, transparent));
+  animation: landing-twinkle 4.2s ease-in-out infinite;
+  pointer-events: none;
+}
+.landing-twinkle svg { width: 100%; height: 100%; }
+.landing-twinkle--a { width: 22px; height: 22px; top: 6%; left: -56px; }
+.landing-twinkle--b { width: 14px; height: 14px; top: 34%; right: -44px; animation-delay: -1.4s; color: color-mix(in srgb, var(--primary) 60%, var(--text)); }
+.landing-twinkle--c { width: 16px; height: 16px; bottom: 14%; left: -40px; animation-delay: -2.8s; }
+@keyframes landing-twinkle {
+  0%, 100% { opacity: 0.35; transform: scale(0.72) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1) rotate(12deg); }
+}
+
+.landing-hero__plate {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 9px 18px 10px 22px;
+  border-radius: 999px;
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+.landing-hero__plate:hover { color: var(--text); border-color: color-mix(in srgb, var(--gold) 55%, transparent); }
+.landing-hero__name { font-size: 26px; color: var(--gold); white-space: nowrap; }
+.landing-hero__dot { color: color-mix(in srgb, var(--text) 50%, transparent); }
+.landing-hero__kind { font-family: var(--font-title); font-size: 16px; color: color-mix(in srgb, var(--text) 82%, transparent); white-space: nowrap; }
+.landing-hero__arrow { align-self: center; display: inline-flex; color: var(--primary); transition: transform 0.2s; }
+.landing-hero__plate:hover .landing-hero__arrow { transform: translateX(3px); }
+
+/* ── sections ── */
+
+.landing-sec { padding-top: clamp(72px, 9vw, 132px); }
+
+.landing-sec__head { display: grid; gap: 14px; align-content: start; }
+.landing-sec__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--gold);
+}
+.landing-sec__star { display: inline-flex; width: 14px; height: 14px; }
+.landing-sec__star svg { width: 100%; height: 100%; }
+.landing-sec__title { font-size: clamp(32px, 3.6vw, 52px); line-height: 1.08; text-wrap: balance; }
+
+.landing-steps { list-style: none; margin: 0; padding: 0; }
+.landing-step {
+  display: grid;
+  grid-template-columns: 44px auto minmax(0, 1fr);
+  align-items: center;
+  gap: 20px;
+  padding: 22px 0;
+  border-top: 1px solid color-mix(in srgb, var(--primary) 18%, transparent);
+}
+.landing-step:last-child { border-bottom: 1px solid color-mix(in srgb, var(--primary) 18%, transparent); }
+.landing-step__no {
+  font-family: var(--font-title);
+  font-style: italic;
+  font-size: 22px;
+  color: var(--gold);
+  font-variant-numeric: lining-nums;
+}
+.landing-step__img {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 22%;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--gold) 45%, transparent), 0 0 0 5px color-mix(in srgb, var(--surface) 80%, transparent);
+}
+.landing-step__text { display: grid; gap: 4px; min-width: 0; }
+.landing-step__title { font-size: 26px; }
+.landing-step__line { margin: 0; color: color-mix(in srgb, var(--text) 70%, transparent); }
+
+/* fans: heading left, three rows right */
+.landing-fans {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(28px, 6vw, 96px);
+  align-items: start;
+}
+.landing-fans .landing-sec__head { position: sticky; top: calc(var(--landing-head) + 32px); }
+.landing-fans__body { display: grid; gap: 0; min-width: 0; }
+
+/* the goods pile under the three steps: overlapping covers, count + price range, → the room's shelf */
+.landing-goods {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+  padding: 22px 0 4px;
+  color: var(--text);
+  text-decoration: none;
+}
+.landing-goods__pile { display: flex; align-items: center; padding: 6px 0 6px 2px; }
+.landing-goods__img {
+  position: relative;
+  z-index: calc(20 - var(--i, 0));
+  width: 56px;
+  height: 56px;
+  margin-left: -18px;
+  border-radius: 14px;
+  object-fit: cover;
+  object-position: 50% 30%;
+  background: var(--surface);
+  border: 2px solid var(--bg);
+  box-shadow: 0 6px 16px rgb(0 0 0 / 0.35), 0 0 0 1px color-mix(in srgb, var(--gold) 28%, transparent);
+  transform: rotate(calc((var(--i, 0) - 4) * 1.6deg));
+  transition: margin 0.25s ease, transform 0.25s ease;
+}
+.landing-goods__img:first-child { margin-left: 0; width: 64px; height: 64px; }
+.landing-goods:hover .landing-goods__img,
+.landing-goods:focus-visible .landing-goods__img { margin-left: -10px; transform: none; }
+.landing-goods:hover .landing-goods__img:first-child,
+.landing-goods:focus-visible .landing-goods__img:first-child { margin-left: 0; }
+.landing-goods__text { display: grid; gap: 2px; }
+.landing-goods__count { font-size: 22px; line-height: 1.1; }
+.landing-goods__range { font-size: 14px; color: var(--gold); }
+.landing-goods__go { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; font-weight: 600; color: var(--primary); white-space: nowrap; }
+.landing-goods:hover .landing-link__arrow { transform: translateX(3px); }
+@media (prefers-reduced-motion: reduce) {
+  .landing-goods__img { transition: none; }
+}
+
+/* creators: words left, the worked split right */
+.landing-creators {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(28px, 6vw, 96px);
+  align-items: center;
+}
+.landing-creators__text { display: grid; gap: 28px; }
+.landing-creators .landing-step { grid-template-columns: 44px minmax(0, 1fr); }
+
+.landing-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  justify-self: start;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  color: var(--primary);
+}
+.landing-link__arrow { display: inline-flex; transition: transform 0.2s; }
+.landing-link:hover .landing-link__arrow { transform: translateX(3px); }
+
+/* the split example */
+.landing-split {
+  margin: 0;
+  padding: clamp(22px, 2.6vw, 32px);
+  display: grid;
+  gap: 18px;
+  min-height: 320px;
+  align-content: start;
+}
+.landing-split[data-source="loading"] { opacity: 0.6; }
+.landing-split__head { display: grid; gap: 4px; }
+.landing-split__label { font-size: 12px; font-weight: 600; letter-spacing: 0.16em; color: var(--gold); }
+.landing-split__product { font-family: var(--font-title); font-size: 21px; }
+.landing-split__total {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: clamp(52px, 5vw, 70px);
+  line-height: 1;
+  color: var(--gold);
+}
+.landing-split__token { font-family: var(--font-body); font-size: 14px; letter-spacing: 0.02em; color: color-mix(in srgb, var(--text) 66%, transparent); }
+.landing-split__bar {
+  display: flex;
+  gap: 3px;
+  height: 12px;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.landing-split__seg { display: block; min-width: 4px; }
+.landing-split__seg--original, .landing-split__seg--owner { background: var(--primary); }
+.landing-split__seg--voice, .landing-split__seg--co { background: var(--secondary); }
+.landing-split__seg--platform { background: var(--gold); }
+.landing-split__rows { list-style: none; margin: 0; padding: 0; display: grid; }
+.landing-split__row {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr) auto auto auto;
+  align-items: baseline;
+  gap: 12px;
+  padding: 11px 0;
+  border-top: 1px solid color-mix(in srgb, var(--primary) 14%, transparent);
+}
+.landing-split__dot { width: 10px; height: 10px; border-radius: 50%; align-self: center; }
+.landing-split__role { min-width: 0; }
+.landing-split__pct { font-size: 13px; color: color-mix(in srgb, var(--text) 58%, transparent); font-variant-numeric: lining-nums tabular-nums; }
+.landing-split__amount { font-family: var(--font-title); font-size: 24px; min-width: 3.2ch; text-align: right; }
+.landing-split__unit { font-size: 12px; color: color-mix(in srgb, var(--text) 58%, transparent); }
+.landing-split__note { margin: 0; font-size: 13px; color: color-mix(in srgb, var(--text) 62%, transparent); }
+
+/* popular characters */
+.landing-sec__head--row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; margin-bottom: 24px; }
+.landing-popular__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.landing-popular__list > .char-card--wide { grid-column: 1 / -1; }
+.landing-popular__wait { grid-column: 1 / -1; height: 340px; animation: landing-wait 1.6s ease-in-out infinite; }
+@keyframes landing-wait { 50% { opacity: 0.55; } }
+.landing-popular__empty { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0; color: color-mix(in srgb, var(--text) 70%, transparent); }
+
+/* ── the same navigation as the header ── */
+
+.landing-foot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "brand nav"
+    "net net";
+  align-items: center;
+  gap: 22px 32px;
+  margin-top: clamp(80px, 10vw, 140px);
+  padding-top: 36px;
+  border-top: 1px solid color-mix(in srgb, var(--primary) 22%, transparent);
+}
+.landing-foot__brand { grid-area: brand; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.landing-foot__logo { display: inline-flex; border-radius: 10px; }
+.landing-foot__logo img { height: 34px; width: auto; }
+.landing-foot__slogan { margin: 0; font-style: italic; font-size: 21px; color: var(--gold); }
+.landing-nav { grid-area: nav; display: flex; flex-wrap: wrap; gap: 4px; }
+.landing-nav__link {
+  padding: 5px 14px 6px;
+  border-radius: 12px;
+  font-family: var(--font-title);
+  font-size: 19px;
+  color: color-mix(in srgb, var(--text) 82%, transparent);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s, background-color 0.2s;
+}
+.landing-nav__link:hover { color: var(--text); background: color-mix(in srgb, var(--primary) 10%, transparent); }
+.landing-foot__net {
+  grid-area: net;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin: 0;
+  font-size: 12.5px;
+  letter-spacing: 0.04em;
+  color: color-mix(in srgb, var(--text) 56%, transparent);
+}
+.landing-foot__dot { width: 7px; height: 7px; border-radius: 50%; background: var(--primary); box-shadow: 0 0 8px var(--primary); }
+.landing-foot__hint { letter-spacing: 0; }
+
+/* ── devnet so far (Task F3): one line at the foot of the first screen ──
+   Two columns (> 900px): the hero is 100svh − header − 56px tall and its last 24px are bottom padding, so the line
+   moves up into that padding and sits under the words column — whole on the first screen (≈ 11px above the edge at
+   768–1080px tall), clear of the character plate on the right. One column: it simply follows the buttons. */
+
+.landing-stats {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  width: max-content;
+  max-width: 100%;
+  margin: -24px 0 clamp(44px, 5vw, 64px);
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--primary) 20%, transparent);
+  background: color-mix(in srgb, var(--surface) 62%, transparent);
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: color-mix(in srgb, var(--text) 74%, transparent);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.landing-stats[hidden] { display: none; }
+.landing-stats__dot {
+  align-self: center;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--primary);
+  box-shadow: 0 0 8px var(--primary);
+}
+.landing-stats__lead { letter-spacing: 0.02em; color: color-mix(in srgb, var(--text) 60%, transparent); }
+.landing-stats__sep { color: color-mix(in srgb, var(--primary) 55%, transparent); }
+.landing-stats__item { white-space: nowrap; }
+.landing-stats__num { font-weight: 600; color: var(--gold); }
+.landing-stats__tx {
+  white-space: nowrap;
+  font-weight: 600;
+  color: var(--primary);
+  text-decoration: none;
+}
+.landing-stats__tx:hover { text-decoration: underline; text-underline-offset: 3px; }
+.landing-stats__ext { margin-left: 3px; }
+
+/* ── narrower screens ── */
+
+@media (max-width: 1080px) {
+  .landing-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); }
+  .landing-fans, .landing-creators { grid-template-columns: minmax(0, 1fr); }
+  .landing-fans .landing-sec__head { position: static; }
+  .landing-split { max-width: 560px; }
+}
+
+/* one column: the window on top, the words under it (phones and portrait tablets) */
+@media (max-width: 900px) {
+  .landing-hero {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    gap: 8px;
+    padding-top: 0;
+  }
+  .landing-hero__visual { order: -1; gap: 16px; padding-top: 16px; }
+  .landing-hero__window { width: min(78vw, 400px, calc((100svh - var(--landing-head) - 360px) * 0.8)); min-width: 220px; }
+  .landing-hero__copy { text-align: center; }
+  .landing-hero__line { margin-inline: auto; }
+  .landing-hero__actions { justify-content: center; }
+  .landing-stats { margin: 22px auto 48px; justify-content: center; }
+}
+
+@media (max-width: 760px) {
+  .landing-popular__list { grid-template-columns: minmax(0, 1fr); }
+  .landing-foot { grid-template-columns: minmax(0, 1fr); grid-template-areas: "brand" "nav" "net"; }
+  .landing-nav { margin-left: -14px; }
+}
+
+@media (max-width: 480px) {
+  .landing-hero__title { font-size: clamp(38px, 11vw, 46px); }
+  .landing-hero__line { margin: 12px auto 20px; }
+  .landing-hero__actions { display: grid; gap: 10px; }
+  .landing-btn { width: 100%; min-height: 48px; }
+  /* "ソルミ · オリジナルキャラクター" fits a 360px phone on one line; narrower, the kind moves to a second line whole
+     (never "ソル / ミ") */
+  .landing-hero__plate { padding: 7px 14px 8px 16px; gap: 0 6px; flex-wrap: wrap; justify-content: center; max-width: 100%; }
+  .landing-hero__name { font-size: 22px; }
+  .landing-hero__kind { font-size: 14px; }
+  .landing-twinkle--a { left: -30px; }
+  .landing-twinkle--b { right: -26px; }
+  .landing-twinkle--c { left: -24px; }
+  .landing__stage .avatar__tag { font-size: 11px; bottom: 12px; }
+  .landing-step { grid-template-columns: 30px auto minmax(0, 1fr); gap: 14px; padding: 18px 0; }
+  .landing-creators .landing-step { grid-template-columns: 30px minmax(0, 1fr); }
+  .landing-step__img { width: 52px; height: 52px; }
+  .landing-step__title { font-size: 22px; }
+  .landing-step__no { font-size: 18px; }
+  .landing-goods { gap: 8px 14px; }
+  .landing-goods__img { width: 46px; height: 46px; margin-left: -16px; border-radius: 12px; }
+  .landing-goods__img:first-child { width: 52px; height: 52px; }
+  .landing-goods__count { font-size: 20px; }
+  .landing-goods__go { margin-left: 0; }
+  .landing-popular .landing-sec__title { font-size: 28px; }
+  .landing-split { padding: 20px 16px; }
+  .landing-split__row { grid-template-columns: 10px minmax(0, 1fr) auto auto; gap: 10px; font-size: 14px; }
+  .landing-split__unit { display: none; }
+  .landing-nav { margin-left: -10px; }
+  .landing-nav__link { font-size: 17px; padding: 4px 10px 5px; }
+  /* a phone: the lead on its own line, then the numbers; no dot or middle dots at line starts */
+  .landing-stats { border-radius: 18px; padding: 9px 14px; gap: 2px 14px; font-size: 13px; margin-top: 18px; }
+  .landing-stats__lead { flex-basis: 100%; text-align: center; }
+  .landing-stats__dot, .landing-stats__sep { display: none; }
+}

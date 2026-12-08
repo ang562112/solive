@@ -1,0 +1,12 @@
+Use your built-in image generation tool to create exactly ONE image. Do not write code or files. When the image is generated, reply only "done".
+
+Make a new illustration of the SAME character shown in the reference images (the first is her full-body design sheet; any second image is a close-up crop of the same art). Keep her exact design and face, and match the reference's rendering closely: polished anime illustration with soft glossy shading, fine flowing hair strands and a gentle lavender rim light. Do not over-sharpen, do not oversaturate, no heavy black outlines.
+Her design (follow the reference exactly):
+- very long, straight, silky hair that falls far past her shoulders: deep indigo-violet near the top, fading to lighter lavender-violet toward the ends; side-swept bangs with one thin lock falling between her eyes; a few loose strands framing her face
+- large violet eyes with long lashes and soft highlights, a light blush, a small nose
+- ONE hair clip on the image's right side of her head, above her ear: three stacked, slanted parallelogram bars with a glossy gradient from mint green through teal to purple (the same shape as the brooch)
+- a dangling four-pointed star earring in each ear: gold outline with a pale silver center
+- a white sleeveless blouse with a high stand-up collar, fine vertical pleats and a ruffled front placket with small round buttons
+- a navy satin bow tie at the collar; its knot is covered by a brooch of the same three slanted parallelogram bars with the mint-green-to-purple gradient
+- bare shoulders; detached off-shoulder sleeves that start on her upper arms: a navy band trimmed in gold at the top, then wide, flowing white-to-pale-lavender sleeves with thin gold embroidered lines
+- a navy corset waist cincher with gold trim and two rows of small gold buttons

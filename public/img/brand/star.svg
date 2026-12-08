@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 184 64" width="184" height="64" role="img" aria-label="Solive">
+  <title>Solive</title>
+  <defs>
+    <linearGradient id="solive-gold" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#F3E2B6"/>
+      <stop offset="0.5" stop-color="#D8B878"/>
+      <stop offset="1" stop-color="#B48F55"/>
+    </linearGradient>
+    <radialGradient id="solive-glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#A78BFA" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#A78BFA" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="29" cy="32" r="24" fill="url(#solive-glow)"/>
+  <path d="M29 3 C30.6 22 33.4 29.4 53 32 C33.4 34.6 30.6 42 29 61 C27.4 42 24.6 34.6 5 32 C24.6 29.4 27.4 22 29 3 Z" fill="url(#solive-gold)"/>
+  <path d="M29 20 C29.5 28.6 30.4 31.4 38 32 C30.4 32.6 29.5 35.4 29 44 C28.5 35.4 27.6 32.6 20 32 C27.6 31.4 28.5 28.6 29 20 Z" fill="#FFF8E6" fill-opacity="0.55"/>
+  <path d="M49 8 C49.4 11.4 50.2 12.4 53.5 12.8 C50.2 13.2 49.4 14.2 49 17.6 C48.6 14.2 47.8 13.2 44.5 12.8 C47.8 12.4 48.6 11.4 49 8 Z" fill="#C4B5FD"/>
+  <text x="64" y="44" font-family="'Cormorant Garamond', 'Cormorant', 'Hoefler Text', Baskerville, Georgia, serif" font-size="35" font-weight="500" letter-spacing="0.5" fill="#F5F3FF">Solive</text>
+</svg>

@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Solive 프로젝트 소개서</title>
+<style>
+  :root {
+    --bg: #10101C; --surface: #1C1B2B; --primary: #A78BFA; --secondary: #7765C5; --gold: #D8B878; --text: #F5F3FF;
+    --dim: rgba(245, 243, 255, .64); --faint: rgba(245, 243, 255, .38); --line: rgba(245, 243, 255, .14);
+    --font-title: "Cormorant Garamond", "Cormorant", "Hoefler Text", "Iowan Old Style", Baskerville, Georgia, "AppleMyungjo", "Noto Serif KR", serif;
+    --font-body: system-ui, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  @page { size: 1920px 1080px; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); }
+  body { color: var(--text); font: 400 28px/1.5 var(--font-body); -webkit-font-smoothing: antialiased; word-break: keep-all; overflow-wrap: break-word; font-variant-numeric: lining-nums; }
+  * { font-variant-numeric: lining-nums !important; }
+  img, svg { display: block; }
+  .slide { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); padding: 92px 112px 0; page-break-after: always; break-after: page; }
+  .slide:last-child { page-break-after: auto; break-after: auto; }
+  .kicker { font: 600 20px/1 var(--font-body); letter-spacing: .16em; color: var(--gold); margin: 0 0 26px; }
+  h1 { font: 500 66px/1.22 var(--font-title); margin: 0; letter-spacing: -.005em; max-width: 1560px; }
+  h1 em { font-style: normal; color: var(--gold); }
+  .foot { position: absolute; left: 112px; right: 112px; bottom: 44px; display: flex; justify-content: space-between; align-items: center; font: 500 17px/1 var(--font-body); color: var(--faint); letter-spacing: .04em; }
+  .foot .mark { display: flex; align-items: center; gap: 10px; font: 500 22px/1 var(--font-title); color: var(--dim); letter-spacing: .02em; }
+  .foot .mark svg { width: 20px; height: 20px; }
+  .shot { border-radius: 16px; border: 1px solid var(--line); background: var(--surface); }
+  .cap { font: 400 18px/1.4 var(--font-body); color: var(--faint); margin-top: 12px; }
+  a { color: inherit; text-decoration: none; }
+  .mono { font-family: var(--font-mono); font-size: .86em; letter-spacing: -.01em; }
+  .gold { color: var(--gold); }
+  .pri { color: var(--primary); }
+  .dim { color: var(--dim); }
+  .tag { display: inline-block; border: 1px solid rgba(216, 184, 120, .5); color: var(--gold); border-radius: 999px; padding: 8px 18px; font: 500 18px/1 var(--font-body); letter-spacing: .03em; }
+  .num { font-family: var(--font-title); font-variant-numeric: lining-nums tabular-nums; }
+  p { margin: 0; }
+
+  /* 1 cover */
+  .cover { padding: 0; }
+  .cover .left { position: absolute; left: 112px; top: 250px; width: 900px; }
+  .cover .brand { display: flex; align-items: center; gap: 22px; font: 500 132px/1 var(--font-title); letter-spacing: .005em; }
+  .cover .brand svg { width: 92px; height: 92px; }
+  .cover .slogan { font: italic 500 58px/1.2 var(--font-title); color: var(--gold); margin: 26px 0 54px; }
+  .cover .one { font: 400 32px/1.55 var(--font-body); color: var(--text); max-width: 800px; }
+  .cover .meta { position: absolute; left: 112px; bottom: 92px; font: 400 22px/1.6 var(--font-body); color: var(--dim); }
+  .cover .art { position: absolute; right: 112px; top: 92px; width: 700px; height: 896px; border-radius: 350px 350px 28px 28px; overflow: hidden; border: 1px solid rgba(216, 184, 120, .45); }
+  .cover .art img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+  .cover .name { position: absolute; right: 112px; width: 700px; bottom: 40px; text-align: center; font: 400 20px/1 var(--font-body); color: var(--dim); }
+  .cover .name b { font: 500 28px/1 var(--font-title); color: var(--gold); margin-right: 12px; }
+
+  /* 2 problem */
+  .prob { display: grid; grid-template-columns: 1040px 1fr; gap: 60px; margin-top: 70px; }
+  .prob ol { list-style: none; margin: 0; padding: 0; }
+  .prob li { display: grid; grid-template-columns: 170px 1fr; align-items: baseline; padding: 34px 0; border-top: 1px solid var(--line); }
+  .prob li:last-child { border-bottom: 1px solid var(--line); }
+  .prob li b { font: 500 46px/1 var(--font-title); color: var(--gold); }
+  .prob li span { font-size: 30px; line-height: 1.5; }
+
+  /* 3 one line */
+  .hero3 { display: grid; grid-template-columns: 440px 1fr; gap: 56px; margin-top: 48px; align-items: start; }
+  .hero3 ul { list-style: none; padding: 0; margin: 18px 0 0; }
+  .hero3 li { padding: 24px 0; border-top: 1px solid var(--line); font-size: 27px; line-height: 1.5; }
+  .hero3 li b { display: block; font: 500 34px/1.2 var(--font-title); color: var(--gold); margin-bottom: 8px; }
+  .hero3 img { width: 1100px; }
+
+  /* 4 flow */
+  .flow { display: grid; grid-template-columns: 860px 1fr; gap: 26px 64px; margin-top: 50px; }
+  .step { display: grid; grid-template-columns: 64px 1fr; }
+  .step .n { font: 500 54px/1 var(--font-title); color: var(--gold); }
+  .step h3 { font: 600 27px/1.3 var(--font-body); margin: 4px 0 4px; }
+  .step p { font-size: 22px; color: var(--dim); line-height: 1.45; margin-bottom: 12px; }
+  .step img { max-width: 100%; }
+
+  /* 5 split */
+  .facts { margin-top: 44px; border-top: 1px solid var(--line); padding-top: 26px; font-size: 27px; line-height: 1.6; color: var(--dim); max-width: 1560px; text-wrap: pretty; }
+  .facts b { color: var(--text); font-weight: 600; }
+
+  /* 7 name voice */
+  .nv { display: grid; grid-template-columns: 520px 1fr; gap: 56px; margin-top: 40px; }
+  .nv .right { display: grid; grid-template-rows: auto 1fr; gap: 30px; }
+  .notes { list-style: none; padding: 0; margin: 0; }
+  .notes li { padding: 16px 0; border-top: 1px solid var(--line); font-size: 24px; line-height: 1.5; color: var(--dim); }
+  .notes li b { color: var(--text); font-weight: 600; }
+
+  /* 8 goods */
+  .goods { display: grid; grid-template-columns: 540px 1fr; gap: 44px; margin-top: 50px; }
+  .goods figure { margin: 0; }
+  .goods figcaption { margin-top: 12px; font-size: 20px; line-height: 1.35; display: flex; justify-content: space-between; gap: 12px; }
+  .goods figcaption span:last-child { color: var(--gold); font-family: var(--font-title); font-size: 24px; white-space: nowrap; }
+  .goods .big img { width: 540px; height: 540px; border-radius: 16px; }
+  .goods .big figcaption { font-size: 26px; }
+  .goods .big figcaption span:last-child { font-size: 32px; }
+  .goods .rest { display: grid; grid-template-columns: repeat(5, 1fr); gap: 40px 22px; align-content: start; }
+  .goods .rest img { width: 100%; aspect-ratio: 1; border-radius: 12px; }
+  .goods .rest figcaption { font-size: 17px; }
+  .goods .rest figcaption span:last-child { font-size: 21px; }
+
+  /* 9 creator */
+  .cr { display: grid; grid-template-columns: 940px 1fr; gap: 56px; margin-top: 40px; }
+
+  /* 10 stage */
+  .stage { display: grid; grid-template-columns: 900px 1fr; gap: 80px; margin-top: 36px; }
+  .big-num { display: grid; grid-template-columns: auto 1fr; column-gap: 24px; align-items: center; padding: 24px 0; border-top: 1px solid var(--line); }
+  .big-num .v { font: 500 60px/1 var(--font-title); color: var(--gold); font-variant-numeric: lining-nums; white-space: nowrap; }
+  .big-num .v small { font-size: 28px; color: var(--faint); }
+  .big-num .l { font-size: 23px; line-height: 1.4; color: var(--dim); }
+
+  /* 11 loading */
+  .load { display: grid; grid-template-columns: 1000px 1fr; gap: 76px; margin-top: 44px; }
+  .load .pics { display: grid; grid-template-columns: 600px 372px; gap: 28px; align-items: start; }
+  
+
+  /* 13 judges */
+  .jud { display: grid; grid-template-columns: 700px 1fr; column-gap: 84px; margin-top: 34px; }
+  .jud h3 { margin: 0 0 8px; font: 500 34px/1.2 var(--font-title); color: var(--gold); }
+  .jud h3 small { font: 400 19px/1 var(--font-body); color: var(--faint); margin-left: 10px; letter-spacing: 0; }
+  .jud p { font-size: 21px; line-height: 1.48; color: var(--dim); text-wrap: pretty; }
+  .jud .lead { border-top: 1px solid var(--line); padding-top: 22px; }
+  .jud .lead h3 { font-size: 46px; margin-bottom: 14px; }
+  .jud .lead h3 small { font-size: 22px; }
+  .jud .lead > p { font-size: 25px; line-height: 1.55; }
+  .jud .lead > p b { color: var(--text); font-weight: 600; }
+  .jud .lead img { width: 700px; border-radius: 14px; border: 1px solid var(--line); margin-top: 30px; }
+  .jud .row { display: grid; grid-template-columns: 1fr 230px; gap: 24px; align-items: center; padding: 15px 0; border-top: 1px solid var(--line); }
+  .jud .row:last-child { border-bottom: 1px solid var(--line); }
+  .jud .evn { font: 500 40px/1.1 var(--font-title); color: var(--text); text-align: right; white-space: nowrap; }
+  .jud .evn small { display: block; font: 400 17px/1.4 var(--font-body); color: var(--faint); margin-top: 8px; white-space: normal; }
+
+  /* 14 results */
+  .res { display: grid; grid-template-columns: 600px 1fr; gap: 96px; margin-top: 64px; align-items: start; }
+  .res .v { font: 500 170px/1 var(--font-title); color: var(--gold); font-variant-numeric: lining-nums; }
+  .res .v small { font-size: 54px; color: var(--faint); }
+  .res h3 { font: 600 30px/1.3 var(--font-body); margin: 20px 0 10px; }
+  .res p { font-size: 23px; line-height: 1.5; color: var(--dim); }
+  .res table { border-collapse: collapse; width: 100%; margin-top: 18px; }
+  .res td { padding: 26px 0; border-top: 1px solid var(--line); vertical-align: baseline; font-size: 22px; line-height: 1.5; color: var(--dim); }
+  .res tr:last-child td { border-bottom: 1px solid var(--line); }
+  .res td:nth-child(1) { width: 230px; font-weight: 600; font-size: 25px; color: var(--text); }
+  .res td:nth-child(2) { width: 220px; font: 500 46px/1 var(--font-title); color: var(--gold); white-space: nowrap; }
+  .txs { margin-top: 56px; border-top: 1px solid var(--line); padding-top: 34px; display: grid; grid-template-columns: 540px 1fr; gap: 56px; align-items: start; }
+  .txs table { border-collapse: collapse; width: 100%; font-size: 21px; }
+  .txs td { padding: 9px 0; color: var(--dim); }
+  .txs td:nth-child(2) { text-align: right; color: var(--gold); font-family: var(--font-title); font-size: 23px; padding-right: 28px; }
+  .txs td:nth-child(3), .txs td:nth-child(6) { font-family: var(--font-mono); font-size: 17px; color: var(--primary); }
+  .txs td:nth-child(5) { text-align: right; color: var(--gold); font-family: var(--font-title); font-size: 23px; padding-right: 28px; }
+  .txs td:nth-child(4) { padding-left: 44px; }
+
+  /* 15 business */
+  .biz { display: grid; grid-template-columns: 620px 1fr; gap: 84px; margin-top: 56px; }
+  .biz h3 { font: 600 21px/1 var(--font-body); letter-spacing: .1em; color: var(--faint); margin: 0 0 18px; }
+  .biz .rev { padding: 30px 0; border-top: 1px solid var(--line); }
+  .biz .rev b { font: 500 40px/1.2 var(--font-title); display: block; }
+  .biz .rev b span { font: 500 18px/1 var(--font-body); color: var(--gold); border: 1px solid rgba(216,184,120,.5); border-radius: 999px; padding: 6px 14px; margin-left: 14px; vertical-align: middle; }
+  .biz .rev p { font-size: 24px; color: var(--dim); margin-top: 8px; line-height: 1.5; }
+  .road { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0; }
+  .road > div { padding: 22px 26px 0 0; border-top: 3px solid var(--secondary); }
+  .road > div:first-child { border-top-color: var(--gold); }
+  .road b { font: 500 34px/1.2 var(--font-title); display: block; margin-bottom: 4px; }
+  .road i { font-style: normal; font-size: 18px; color: var(--faint); display: block; margin-bottom: 12px; }
+  .road p { font-size: 23px; color: var(--dim); line-height: 1.5; }
+  .todo { margin-top: 50px; }
+  .todo ul { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 48px; }
+  .todo li { font-size: 23px; line-height: 1.45; color: var(--dim); padding: 9px 0 9px 26px; position: relative; break-inside: avoid; }
+  .todo li::before { content: ""; position: absolute; left: 0; top: 23px; width: 12px; height: 1px; background: var(--gold); }
+
+  /* 16 links */
+  .links { display: grid; grid-template-columns: 1fr 460px; gap: 80px; margin-top: 84px; align-items: center; }
+  .links dl { margin: 0; }
+  .links dt { font: 600 19px/1 var(--font-body); letter-spacing: .12em; color: var(--faint); margin: 0 0 10px; }
+  .links dd { margin: 0 0 56px; font: 500 58px/1.2 var(--font-title); }
+  .links dd.sm { font: 400 24px/1.5 var(--font-mono); color: var(--primary); word-break: break-all; }
+  .links dd small { display: block; font: 400 23px/1.5 var(--font-body); color: var(--dim); margin-top: 8px; }
+  .links .mini { width: 380px; margin: 0 auto 30px; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="star" viewBox="0 0 64 64"><path d="M32 4C33.6 24 37 30.4 60 32C37 33.6 33.6 40 32 60C30.4 40 27 33.6 4 32C27 30.4 30.4 24 32 4Z" fill="#D8B878"/></symbol>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#A78BFA"/></marker>
+    <marker id="arrg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#D8B878"/></marker>
+    <marker id="arrd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="rgba(245,243,255,.5)"/></marker>
+  </defs>
+</svg>
+
+<!-- 1 -->
+<section class="slide cover">
+  <div class="left">
+    <div class="brand"><svg><use href="#star"/></svg>Solive</div>
+    <p class="slogan">Bring Characters to Life.</p>
+    <p class="one">캐릭터가 팬과 대화하며 디지털 굿즈를 팔고,<br>결제 한 번이 Solana 거래 하나로 창작자들에게 나뉩니다.</p>
+  </div>
+  <p class="meta">2026 부산 블록체인 해커톤 · Track 02 Solana Venture<br>프로젝트 소개서 · Solana devnet 데모</p>
+  <div class="art"><img src="img/solumi-hello.jpg" alt=""></div>
+  <p class="name"><b>솔루미</b>Solive의 첫 캐릭터</p>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <p class="kicker">문제</p>
+  <h1>좋은 캐릭터가 있어도<br>팬을 만나고, 팔고, 나누는 일은 <em>따로 놉니다.</em></h1>
+  <div class="prob">
+    <ol>
+      <li><b>만나기</b><span>중소 창작자와 콘텐츠 기업은 해외 팬과 직접 이야기할 창구가 적습니다.</span></li>
+      <li><b>팔기</b><span>디지털 굿즈를 직접 팔려면 결제, 전달, 정산을 따로 갖춰야 합니다.</span></li>
+      <li><b>나누기</b><span>원작자와 성우처럼 여럿이 만든 IP는 수익을 나누는 데 손이 많이 가고, 나눈 기록을 서로 확인하기 어렵습니다.</span></li>
+    </ol>
+    <svg viewBox="0 0 600 470" width="600" height="470" style="margin-top:20px">
+      <g fill="none" stroke="rgba(245,243,255,.3)" stroke-width="2" stroke-dasharray="3 10" stroke-linecap="round">
+        <path d="M245 110 L355 110"/><path d="M225 345 L375 345"/>
+        <path d="M146 200 L134 256"/><path d="M454 200 L466 256"/>
+      </g>
+      <g fill="#1C1B2B" stroke="rgba(245,243,255,.22)" stroke-width="1.5">
+        <circle cx="150" cy="110" r="82"/><circle cx="450" cy="110" r="82"/>
+        <circle cx="130" cy="345" r="82"/><circle cx="470" cy="345" r="82"/>
+      </g>
+      <g font-family="system-ui, 'Apple SD Gothic Neo'" text-anchor="middle" fill="#F5F3FF">
+        <text x="150" y="104" font-size="25" font-weight="600">팬과의 대화</text><text x="150" y="136" font-size="18" fill="rgba(245,243,255,.55)">SNS</text>
+        <text x="450" y="104" font-size="25" font-weight="600">굿즈 판매</text><text x="450" y="136" font-size="18" fill="rgba(245,243,255,.55)">쇼핑몰</text>
+        <text x="130" y="339" font-size="25" font-weight="600">전달</text><text x="130" y="371" font-size="18" fill="rgba(245,243,255,.55)">메일 · 링크</text>
+        <text x="470" y="339" font-size="25" font-weight="600">정산</text><text x="470" y="371" font-size="18" fill="rgba(245,243,255,.55)">따로 계산</text>
+      </g>
+    </svg>
+  </div>
+  <div class="foot"><span class="mark"><svg><use href="#star"/></svg>Solive</span><span>02</span></div>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <p class="kicker">SOLIVE</p>
+  <h1>말을 걸던 그 방에서 사고, 정산도 그 결제로 끝납니다.</h1>
+  <div class="hero3">
+    <ul>
+      <li><b>대화</b>말을 걸면 캐릭터가 목소리로 답합니다. 한국어, 영어, 일본어.</li>
+      <li><b>판매</b>대화 중에 그 캐릭터의 굿즈가 카드로 나옵니다.</li>
+      <li><b>정산</b>결제 한 번이 Solana 거래 하나 안에서 원작자 70%, 제작자 25%, 플랫폼 5%로 나뉩니다.</li>
+    </ul>
+    <div>
+      <img class="shot" src="img/room.jpg" alt="">
+      <p class="cap">솔루미 방 · 배포본 화면 (solive.pokkilab.workers.dev)</p>
+    </div>
+  </div>
+  <div class="foot"><span class="mark"><svg><use href="#star"/></svg>Solive</span><span>03</span></div>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <p class="kicker">데모 흐름</p>
+  <h1>말 걸기에서 보관함까지 한 화면에서 끝납니다.</h1>
+  <div class="flow">
+    <div class="step"><span class="n">1</span><div><h3>말을 겁니다</h3><p>마이크나 글로. 답은 목소리와 자막으로 옵니다.</p><img class="shot" src="img/flow-talk.jpg" width="760" alt=""></div></div>
+    <div class="step"><span class="n">2</span><div><h3>굿즈 카드가 나옵니다</h3><p>이름과 가격은 창작자가 등록한 값 그대로입니다.</p><img class="shot" src="img/flow-card.jpg" width="690" alt=""></div></div>
+    <div class="step"><span class="n">3</span><div><h3>지갑에서 승인합니다</h3><p>받는 사람별 금액이 먼저 보입니다. (그림은 맞춤 보이스의 구매 검토 화면)</p><img class="shot" src="img/flow-pay.jpg" width="620" alt=""></div></div>
+    <div class="step"><span class="n">4</span><div><h3>보관함에 들어옵니다</h3><p>산 지갑만 원본을 받습니다. 영수증은 Explorer 링크입니다. (그림은 스티커 팩)</p><img class="shot" src="img/flow-collection.jpg" width="470" alt=""></div></div>
+  </div>
+  <div class="foot"><span class="mark"><svg><use href="#star"/></svg>Solive</span><span>04</span></div>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <p class="kicker">결제와 배분</p>
+  <h1>결제 한 번이 <em>거래 하나 안에서</em> 셋으로 나뉩니다.</h1>
+  <svg viewBox="0 0 1696 500" width="1696" height="500" style="margin-top:44px" font-family="system-ui, 'Apple SD Gothic Neo'">
+    <!-- buyer -->
+    <rect x="0" y="150" width="300" height="200" rx="16" fill="#1C1B2B" stroke="rgba(245,243,255,.18)"/>
+    <text x="34" y="205" font-size="22" fill="rgba(245,243,255,.6)">구매자 지갑</text>
+    <text x="34" y="272" font-size="62" fill="#D8B878" font-family="'Hoefler Text', Georgia, serif">10.00</text>
+    <text x="34" y="312" font-size="21" fill="rgba(245,243,255,.6)">test USDC · devnet</text>
+    <path d="M300 250 H 398" stroke="#A78BFA" stroke-width="2.5" marker-end="url(#arr)"/>
+    <text x="349" y="236" font-size="17" fill="rgba(245,243,255,.55)" text-anchor="middle">서명만</text>
+    <!-- tx -->
+    <rect x="404" y="20" width="700" height="460" rx="18" fill="none" stroke="#A78BFA" stroke-width="2"/>
+    <text x="438" y="72" font-size="25" font-weight="600" fill="#F5F3FF">Solana 거래 1개</text>
+    <text x="1070" y="72" font-size="18" fill="rgba(245,243,255,.55)" text-anchor="end">수수료 납부 · 플랫폼</text>
+    <g font-size="22">
+      <g transform="translate(438 104)"><rect width="632" height="74" rx="10" fill="#1C1B2B"/><text x="24" y="46" font-family="ui-monospace, Menlo" font-size="20" fill="#A78BFA">transferChecked</text><text x="608" y="48" text-anchor="end" font-size="32" fill="#F5F3FF" font-family="'Hoefler Text', Georgia, serif">7.00</text></g>
+      <g transform="translate(438 190)"><rect width="632" height="74" rx="10" fill="#1C1B2B"/><text x="24" y="46" font-family="ui-monospace, Menlo" font-size="20" fill="#A78BFA">transferChecked</text><text x="608" y="48" text-anchor="end" font-size="32" fill="#F5F3FF" font-family="'Hoefler Text', Georgia, serif">2.50</text></g>
+      <g transform="translate(438 276)"><rect width="632" height="74" rx="10" fill="#1C1B2B"/><text x="24" y="46" font-family="ui-monospace, Menlo" font-size="20" fill="#A78BFA">transferChecked</text><text x="608" y="48" text-anchor="end" font-size="32" fill="#F5F3FF" font-family="'Hoefler Text', Georgia, serif">0.50</text></g>
+      <g transform="translate(438 374)"><rect width="632" height="74" rx="10" fill="none" stroke="rgba(216,184,120,.5)"/><text x="24" y="46" font-family="ui-monospace, Menlo" font-size="20" fill="#D8B878">memo</text><text x="608" y="46" text-anchor="end" font-family="ui-monospace, Menlo" font-size="19" fill="rgba(245,243,255,.75)">solive:ord_163f6227ddd0ff6b7c68b430</text></g>
+    </g>
+    <!-- recipients -->
+    <g stroke="#A78BFA" stroke-width="2.5" fill="none">
+      <path d="M1070 141 H 1196" marker-end="url(#arr)"/><path d="M1070 227 H 1196" marker-end="url(#arr)"/><path d="M1070 313 H 1196" marker-end="url(#arr)"/>
+    </g>
+    <g font-size="25" fill="#F5F3FF">
+      <text x="1216" y="137" font-weight="600">원작자</text><text x="1216" y="166" font-size="18" fill="rgba(245,243,255,.55)">70%</text>
+      <rect x="1420" y="124" width="276" height="16" rx="8" fill="#A78BFA"/>
+      <text x="1216" y="223" font-weight="600">음성·콘텐츠 제작자</text><text x="1216" y="252" font-size="18" fill="rgba(245,243,255,.55)">25%</text>
+      <rect x="1420" y="238" width="99" height="16" rx="8" fill="#7765C5"/>
+      <text x="1216" y="309" font-weight="600">플랫폼</text><text x="1216" y="338" font-size="18" fill="rgba(245,243,255,.55)">5% 고정</text>
+      <rect x="1420" y="296" width="20" height="16" rx="8" fill="#D8B878"/>
+    </g>
+    <text x="1216" y="402" font-size="18" fill="rgba(245,243,255,.55)">배포본 실거래 · slot 530443190</text>
+    <a href="https://explorer.solana.com/tx/3978u1rGnSb5rTjocTEEAkyLr4Zv4cNK6Sc6KKD4spuM4Lq6g99FoXg2wbZSkTR1edsPH322HKxcDPpecgejtR45?cluster=devnet"><text x="1216" y="432" font-size="19" fill="#A78BFA" font-family="ui-monospace, Menlo">3978u1rG…cgejtR45</text></a>
+    <text x="1216" y="466" font-size="17" fill="rgba(245,243,255,.45)">받는 지갑 셋은 데모용 시험 지갑</text>
+  </svg>
+  <p class="facts">한 거래라서 <b>셋이 모두 받거나 아무도 못 받습니다.</b> 수수료 10,000 lamports(devnet에서 잰 값)는 플랫폼이 내서 <b>구매자는 SOL이 없어도 됩니다.</b> 정산&nbsp;전용 프로그램 없이 표준 프로그램(토큰 · 토큰 계정 · 메모)만 씁니다.</p>
+  <div class="foot"><span class="mark"><svg><use href="#star"/></svg>Solive</span><span>05</span></div>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <p class="kicker">안전장치</p>
+  <h1>AI는 권하기만 합니다.<br>돈은 <em>서버 확인을 두 번</em> 지나야 움직입니다.</h1>
+  <svg viewBox="0 0 1696 300" width="1696" height="300" style="margin-top:56px" font-family="system-ui, 'Apple SD Gothic Neo'">
+    <g fill="#1C1B2B" stroke="rgba(245,243,255,.18)">
+      <rect x="0" y="70" width="250" height="110" rx="14"/><rect x="340" y="70" width="270" height="110" rx="14"/><rect x="760" y="70" width="230" height="110" rx="14"/><rect x="1150" y="70" width="230" height="110" rx="14"/>
+    </g>
+    <rect x="1500" y="70" width="196" height="110" rx="14" fill="none" stroke="#D8B878" stroke-width="2"/>
+    <g font-size="23" font-weight="600" fill="#F5F3FF" text-anchor="middle">
+      <text x="125" y="120">대화 모델</text><text x="475" y="120">서버가 거래를 만듦</text><text x="875" y="120">지갑 서명</text><text x="1265" y="120">devnet 전송</text><text x="1598" y="134" fill="#D8B878">구매 완료</text>
+    </g>
+    <g font-size="17" fill="rgba(245,243,255,.55)" text-anchor="middle">
+      <text x="125" y="150">카드 표시만 냄</text><text x="475" y="150">금액 · 배분 = DB 값</text><text x="875" y="150">서명만, 전송은 서버</text><text x="1265" y="150">한 번만 보냄</text>
+    </g>
+    <g stroke="rgba(245,243,255,.5)" stroke-width="2" fill="none">
+      <path d="M250 125 H 332" marker-end="url(#arrd)"/><path d="M610 125 H 752" marker-end="url(#arrd)"/><path d="M990 125 H 1142" marker-end="url(#arrd)"/><path d="M1380 125 H 1492" marker-end="url(#arrd)"/>
+    </g>
+    <g stroke="#D8B878" stroke-width="3"><path d="M1070 40 V 210"/><path d="M1440 40 V 210"/><path d="M295 40 V 210" stroke-dasharray="4 8"/></g>
+    <g font-size="19" font-weight="600" fill="#D8B878" text-anchor="middle"><text x="295" y="26">서명 권한 없음</text><text x="1070" y="26">확인 ① 보내기 전</text><text x="1440" y="26">확인 ② 보낸 뒤</text></g>
+    <g font-size="18" fill="rgba(245,243,255,.7)" text-anchor="middle">
+      <text x="1070" y="246">저장해 둔 거래 메시지 해시와 대조</text><text x="1070" y="274">한 바이트라도 다르면 보내지 않음</text>
+      <text x="1440" y="246">체인에서 다시 읽어 토큰 · 금액 · 받는 계정</text><text x="1440" y="274">구매자 서명 · 메모 확인, 11가지를 거름</text>
+    </g>
+  </svg>
+  <p class="facts" style="margin-top:40px"><b>AI 쪽 코드에는 지갑 서명 권한도, 서명 키도 없습니다.</b> 대화 모델이 낼 수 있는 것은 <span class="mono pri">[[card:상품 id]]</span> 표시뿐이고, 서버가 그 캐릭터의 판매 중 상품만 남깁니다. 가격은 언제나 DB 값으로 그립니다.</p>
+  <p style="margin-top:40px; font-size:22px; color:var(--dim)"><span class="tag">서버·화면 한도 (온체인 강제 아님)</span>&nbsp;&nbsp; 하루 구매 한도 20 tUSDC는 서버가 지킵니다. 같은 지갑·같은 상품의 열린 주문은 하나뿐이라 버튼을 두 번 눌러도 거래는 한 번 나갑니다.</p>
+  <div class="foot"><span class="mark"><svg><use href="#star"/></svg>Solive</span><span>06</span></div>
+</section>
+
+<!-- 7 -->
+<section class="slide">
+  <p class="kicker">맞춤 보이스</p>
+  <h1>이름을 넣으면 솔루미가 그 이름을 불러 줍니다.</h1>
+  <div class="nv">
+    <div><img class="shot" src="img/nv-form.jpg" width="520" alt=""><p class="cap">결제 전: 이름 · 메시지 · 언어를 고릅니다</p></div>
+    <div class="right">
+      <div><img class="shot" src="img/nv-collection.jpg" width="820" alt=""><p class="cap">결제 뒤: 보관함에서 바로 듣고 내려받습니다 (배포본 실구매 <span class="mono pri"><a href="https://explorer.solana.com/tx/4EJ82hCk5p7Jgw9y96B1Rpx5byJjMqzq7JJhUeKWEnT9VBLGKGwxnV8FWaGoAgfKRkg6EAcswECCzmTRkDmT6GBz?cluster=devnet">4EJ82hCk…DmT6GBz</a></span>)</p></div>
+      <ul class="notes">
+        <li><b>AI라서 만들 수 있는 굿즈입니다.</b> 주문이 들어올 때마다 새로 만듭니다. 5 tUSDC.</li>
+        <li><b>문장은 정해 둔 9개뿐입니다.</b> 이름만 끼워 넣어서, 구매자가 쓴 다른 말은 목소리로 나가지 않습니다.</li>
+        <li><b>하루 30건까지만 받습니다.</b> 목소리 생성 비용이 한도를 넘지 않게 묶어 두었습니다.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span class="mark"><svg><use href="#star"/></svg>Solive</span><span>07</span></div>
+</section>
+
+<!-- 8 -->
+<section class="slide">
+  <p class="kicker">굿즈 라인업</p>
+  <h1>솔루미가 파는 디지털 굿즈 10종, 2~10 tUSDC</h1>
+  <div class="goods">
+    <figure class="big"><img src="img/solumi_winter_voice.jpg" alt=""><figcaption><span>겨울 보이스팩</span><span>10.00</span></figcaption>
+      <p style="margin-top:8px; font-size:20px; color:var(--dim)">대표 상품 · 목소리 6개, 한·영·일</p>
+    </figure>
+    <div class="rest">
+      <figure><img src="img/solumi_name_voice.jpg" alt=""><figcaption><span>이름 불러 주는 보이스</span><span>5.00</span></figcaption></figure>
+      <figure><img src="img/solumi_morning_voice.jpg" alt=""><figcaption><span>모닝콜 보이스</span><span>6.00</span></figcaption></figure>
+      <figure><img src="img/solumi_birthday_voice.jpg" alt=""><figcaption><span>생일 축하 보이스</span><span>4.00</span></figcaption></figure>
+      <figure><img src="img/solumi_collection.jpg" alt=""><figcaption><span>스페셜 컬렉션</span><span>5.00</span></figcaption></figure>
+      <figure><img src="img/solumi_starlight_art.jpg" alt=""><figcaption><span>별빛 일러스트</span><span>4.00</span></figcaption></figure>
+      <figure><img src="img/solumi_wallpaper.jpg" alt=""><figcaption><span>프리미엄 배경화면</span><span>3.00</span></figcaption></figure>
+      <figure><img src="img/solumi_holiday_wallpaper.jpg" alt=""><figcaption><span>겨울밤 배경화면</span><span>3.00</span></figcaption></figure>
+      <figure><img src="img/solumi_sticker_pack.jpg" alt=""><figcaption><span>스티커 팩</span><span>2.00</span></figcaption></figure>
+      <figure><img src="img/solumi_icon_set.jpg" alt=""><figcaption><span>프로필 아이콘</span><span>2.00</span></figcaption></figure>
+      <p style="align-self:center; font-size:21px; line-height:1.6; color:var(--dim); padding-left:6px">모두 내려받는 콘텐츠입니다. 어느 것을 사도 70 / 25 / 5로 나뉩니다.</p>
+    </div>
+  </div>
+  <div class="foot"><span class="mark"><svg><use href="#star"/></svg>Solive</span><span>08</span></div>
+</section>
+
+<!-- 9 -->
+<section class="slide">
+  <p class="kicker">창작자</p>
+  <h1>그림 한 장과 설정 글이면<br>창작자가 직접 캐릭터를 올려 팝니다.</h1>
+  <div class="cr">
+    <div><img class="shot" src="img/wizard.jpg" width="940" alt=""><p class="cap">등록 마법사 6 / 7 단계 · 공동 제작자 몫을 정하는 화면 (시험 캐릭터 '루멘')</p></div>
+    <div>
+      <img class="shot" src="img/studio-export.jpg" width="700" alt="">
+      <p class="cap">Creator Studio · 원작자 지갑의 "내 캐릭터" 탭. 누적 매출과 역할별 정산</p>
+      <p style="margin-top:26px; border-top:1px solid var(--line); padding-top:22px; font-size:24px; line-height:1.6; color:var(--dim)">일곱 단계를 마치면 그 캐릭터가 바로 대화하고 devnet에서 팝니다. 공동 제작자 몫은 창작자가 정하고 플랫폼 5%만 고정입니다. 정산 CSV에는 내 지갑이 받은 행마다 거래 서명과 Explorer 링크가 붙습니다.</p>
+    </div>
+  </div>
+  <div class="foot"><span class="mark"><svg><use href="#star"/></svg>Solive</span><span>09</span></div>
+</section>
+
+<!-- 10 -->
+<section class="slide">
+  <p class="kicker">캐릭터 무대 &nbsp;·&nbsp; 2D 원화 애니메이션 · Live2D 아님</p>
+  <h1>원화 한 장을 부품으로 나눠<br>방은 그대로 두고 인물만 움직입니다.</h1>
+  <div class="stage">
+    <div>
+      <img class="shot" src="img/layers-sheet.jpg" width="900" alt="">
+      <p class="cap">방 · 뒷머리 · 몸통 · 머리 · 옆머리 다발 · 칼라와 리본. 가려져 있던 곳만 새로 채웠습니다. (작업용 부품 시트)</p>
+      <img class="shot" src="img/talk-strip.jpg" width="900" style="margin-top:14px; border-radius:8px" alt="">
+      <p class="cap">배포본에서 말하는 솔루미의 얼굴을 1초 동안 12장 뽑은 것</p>
+    </div>
+    <div>
+      <div class="big-num"><span class="v">17.4 <small>→</small> 0 <small>px</small></span><span class="l">머리를 따라 흔들리던<br>배경 창문</span></div>
+      <div class="big-num"><span class="v">76.5 <small>→</small> 0 <small>%</small></span><span class="l">입 그림 두 장이<br>겹쳐 보이던 프레임</span></div>
+      <div class="big-num"><span class="v">0.05 <small>초</small></span><span class="l">자막이 목소리보다<br>늦는 시간 (0.04~0.06)</span></div>
+      <div class="big-num" style="border-bottom:1px solid var(--line)"><span class="v">2 <small>/ 255</small></span><span class="l">쉬는 자세와 원화의<br>픽셀 차 최댓값</span></div>
+      <p style="font-size:20px; line-height:1.5; color:var(--dim); margin-top:22px">숨, 무게 이동, 고개, 머리카락, 깜박임, 립싱크. 숫자는 모두 헤드리스 Chrome으로 잰 값입니다.</p>
+    </div>
+  </div>
+  <div class="foot"><span class="mark"><svg><use href="#star"/></svg>Solive</span><span>10</span></div>
+</section>
+
+<!-- 11 -->
+<section class="slide">
+  <p class="kicker">첫 화면</p>
+  <h1>느린 망에서도 <em>5초대</em>에 솔루미가 나옵니다.</h1>
+  <div class="load">
+    <div>
+      <div class="pics">
+        <div><img class="shot" src="img/loading.jpg" width="600" alt=""><p class="cap">방에 들어갈 때 · 미니어처 솔루미와 0→100% (배포본 화면)</p></div>
+        <div><img class="shot" src="img/room-stage.jpg" width="372" height="405" style="object-fit:cover; object-position:50% 0" alt=""><p class="cap">100%가 되면 바로 방</p></div>
+      </div>
+      <p style="font-size:23px; line-height:1.55; color:var(--dim); margin-top:34px; max-width:960px">진행률은 실제로 받은 바이트로 셉니다. 100%는 캐릭터의 첫 프레임이 그려진 순간에만 찍힙니다. 입과 눈 그림 9장은 필요한 조각만 모은 시트 한 장으로 바꿔 받는 양을 줄였습니다.</p>
+    </div>
+    <div>
+      <div class="big-num"><span class="v">27.1 <small>→</small> 5.5 <small>초</small></span><span class="l">Fast 3G에서<br>캐릭터 첫 그림</span></div>
+      <div class="big-num"><span class="v">1.8 <small>초</small></span><span class="l">Fast 3G에서<br>미니어처가 뜨기까지</span></div>
+      <div class="big-num"><span class="v">2.6 <small>초</small></span><span class="l">보통 망에서<br>캐릭터 첫 그림</span></div>
+      <div class="big-num" style="border-bottom:1px solid var(--line)"><span class="v">5.67 <small>→</small> 4.41 <small>MB</small></span><span class="l">방 하나를 여는 데<br>받는 양</span></div>
+      <p style="font-size:20px; line-height:1.5; color:var(--dim); margin-top:22px">배포본을 망 흉내(지연 562 ms, 초당 180 KB)로 두 번씩 잰 값 가운데 느린 쪽입니다.</p>
+    </div>
+  </div>
+  <div class="foot"><span class="mark"><svg><use href="#star"/></svg>Solive</span><span>11</span></div>
+</section>
+
+<!-- 12 -->
+<section class="slide">
+  <p class="kicker">기술 구조</p>
+  <h1>Worker 하나가 화면과 API를 함께 냅니다.</h1>
+  <svg viewBox="0 0 1696 640" width="1696" height="640" style="margin-top:36px" font-family="system-ui, 'Apple SD Gothic Neo'">
+    <!-- browser -->
+    <rect x="0" y="30" width="470" height="580" rx="18" fill="#1C1B2B" stroke="rgba(245,243,255,.18)"/>
+    <text x="34" y="84" font-size="27" font-weight="600" fill="#F5F3FF">브라우저</text>
+    <text x="34" y="116" font-size="18" fill="rgba(245,243,255,.55)">순수 JS · esbuild 번들 하나</text>
+    <g font-size="22" fill="#F5F3FF">
+      <g transform="translate(34 150)"><rect width="402" height="92" rx="10" fill="#10101C"/><text x="20" y="40" font-weight="600">캐릭터 렌더러</text><text x="20" y="70" font-size="17" fill="rgba(245,243,255,.55)">부품 아틀라스 · 립싱크 · 자막</text></g>
+      <g transform="translate(34 256)"><rect width="402" height="92" rx="10" fill="#10101C"/><text x="20" y="40" font-weight="600">마이크 · 대화창</text><text x="20" y="70" font-size="17" fill="rgba(245,243,255,.55)">막히면 글 입력으로 계속</text></g>
+      <g transform="translate(34 362)"><rect width="402" height="92" rx="10" fill="#10101C"/><text x="20" y="40" font-weight="600">보관함 · Studio · 마법사</text><text x="20" y="70" font-size="17" fill="rgba(245,243,255,.55)">한 · 영 · 일 화면</text></g>
+      <g transform="translate(34 468)"><rect width="402" height="108" rx="10" fill="none" stroke="#D8B878"/><text x="20" y="42" font-weight="600" fill="#D8B878">지갑</text><text x="20" y="72" font-size="17" fill="rgba(245,243,255,.7)">데모 지갑 | Wallet Standard 지갑</text><text x="20" y="94" font-size="17" fill="rgba(245,243,255,.55)">로그인 서명 · 거래 서명만</text></g>
+    </g>
+    <path d="M470 320 H 596" stroke="#A78BFA" stroke-width="2.5" marker-end="url(#arr)" marker-start="url(#arr)"/>
+    <text x="533" y="304" font-size="18" fill="rgba(245,243,255,.6)" text-anchor="middle" font-family="ui-monospace, Menlo">/api/*</text>
+    <!-- worker -->
+    <rect x="604" y="30" width="480" height="580" rx="18" fill="none" stroke="#A78BFA" stroke-width="2"/>
+    <text x="638" y="84" font-size="27" font-weight="600" fill="#F5F3FF">Cloudflare Worker</text>
+    <text x="638" y="116" font-size="18" fill="rgba(245,243,255,.55)">정적 화면 + API</text>
+    <g font-size="22" fill="#F5F3FF">
+      <g transform="translate(638 150)"><rect width="412" height="66" rx="10" fill="#1C1B2B"/><text x="20" y="42" font-weight="600">로그인 · 세션</text><text x="392" y="42" text-anchor="end" font-size="17" fill="rgba(245,243,255,.55)">지갑 서명</text></g>
+      <g transform="translate(638 228)"><rect width="412" height="66" rx="10" fill="#1C1B2B"/><text x="20" y="42" font-weight="600">대화 · 목소리</text><text x="392" y="42" text-anchor="end" font-size="17" fill="rgba(245,243,255,.55)">서명 권한 없음</text></g>
+      <g transform="translate(638 306)"><rect width="412" height="66" rx="10" fill="#1C1B2B" stroke="#D8B878"/><text x="20" y="42" font-weight="600" fill="#D8B878">주문 · 결제 · 검증</text><text x="392" y="42" text-anchor="end" font-size="17" fill="rgba(245,243,255,.55)">@solana/kit</text></g>
+      <g transform="translate(638 384)"><rect width="412" height="66" rx="10" fill="#1C1B2B"/><text x="20" y="42" font-weight="600">보관함 · 파일</text><text x="392" y="42" text-anchor="end" font-size="17" fill="rgba(245,243,255,.55)">산 지갑만</text></g>
+      <g transform="translate(638 462)"><rect width="412" height="66" rx="10" fill="#1C1B2B"/><text x="20" y="42" font-weight="600">Studio · 정산 CSV · 지표</text></g>
+    </g>
+    <text x="638" y="574" font-size="17" fill="rgba(245,243,255,.55)">쓰기 요청은 같은 출처에서 온 것만 받음</text>
+    <!-- right -->
+    <g stroke="rgba(245,243,255,.5)" stroke-width="2" fill="none">
+      <path d="M1084 100 H 1212" marker-end="url(#arrd)"/><path d="M1084 204 H 1212" marker-end="url(#arrd)"/><path d="M1084 308 H 1212" marker-end="url(#arrd)"/><path d="M1084 412 H 1212" marker-end="url(#arrd)"/>
+    </g>
+    <path d="M1084 532 H 1212" stroke="#D8B878" stroke-width="2.5" marker-end="url(#arrg)"/>
+    <g font-size="23" fill="#F5F3FF">
+      <g transform="translate(1220 58)"><rect width="476" height="84" rx="12" fill="#1C1B2B" stroke="rgba(245,243,255,.18)"/><text x="24" y="38" font-weight="600">D1</text><text x="24" y="66" font-size="17" fill="rgba(245,243,255,.55)">캐릭터 · 상품 · 배분 · 주문 · 영수증 · 지급</text></g>
+      <g transform="translate(1220 162)"><rect width="476" height="84" rx="12" fill="#1C1B2B" stroke="rgba(245,243,255,.18)"/><text x="24" y="38" font-weight="600">KV</text><text x="24" y="66" font-size="17" fill="rgba(245,243,255,.55)">유료 원본 파일 · 등록 캐릭터 그림</text></g>
+      <g transform="translate(1220 266)"><rect width="476" height="84" rx="12" fill="#1C1B2B" stroke="rgba(245,243,255,.18)"/><text x="24" y="38" font-weight="600">대화 모델</text><text x="24" y="66" font-size="17" fill="rgba(245,243,255,.55)">DGrid · Claude Haiku 5.5</text></g>
+      <g transform="translate(1220 370)"><rect width="476" height="84" rx="12" fill="#1C1B2B" stroke="rgba(245,243,255,.18)"/><text x="24" y="38" font-weight="600">받아쓰기 · 목소리</text><text x="24" y="66" font-size="17" fill="rgba(245,243,255,.55)">ElevenLabs Scribe · TTS (글자 시각 포함)</text></g>
+      <g transform="translate(1220 474)"><rect width="476" height="116" rx="12" fill="none" stroke="#D8B878" stroke-width="2"/><text x="24" y="42" font-weight="600" fill="#D8B878">Solana devnet</text><text x="24" y="72" font-size="17" fill="rgba(245,243,255,.7)">거래 만들기 · 보내기 · 다시 읽기</text><text x="24" y="96" font-size="17" fill="rgba(245,243,255,.55)">SPL 토큰 test USDC · SPL Memo</text></g>
+    </g>
+  </svg>
+  <p style="font-size:22px; color:var(--dim); margin-top:22px">캐릭터, 상품, 배분은 코드가 아니라 D1의 데이터입니다. 새 캐릭터를 올릴 때 코드를 고치지 않습니다.</p>
+  <div class="foot"><span class="mark"><svg><use href="#star"/></svg>Solive</span><span>12</span></div>
+</section>
+
+<!-- 13 -->
+<section class="slide">
+  <p class="kicker">심사 기관별</p>
+  <h1>기관마다 지금 화면에서 확인할 수 있는 것</h1>
+  <div class="jud">
+    <div class="lead">
+      <h3>DB증권<small>검증 가능한 정산</small></h3>
+      <p>한 거래 안에서 원작자, 제작자, 플랫폼 몫이 나뉘고 <b>거래마다 영수증과 지급 기록</b>이 남습니다. 정산 CSV의 행마다 거래 서명이 붙습니다.</p>
+      <img src="img/ev-tx.jpg" alt="">
+      <p class="cap">Creator Studio의 거래 한 줄 · 배포본 화면</p>
+      <p style="font-size:20px; color:var(--faint); margin-top:44px">아직 함께하는 기업이나 기관은 없습니다. 이 장의 내용은 모두 지금 배포본에서 볼&nbsp;수&nbsp;있습니다.</p>
+    </div>
+    <div>
+      <div class="row"><div><h3>솔라나 재단<small>첫 온체인 결제</small></h3><p>지갑을 설치하지 않아도 데모 지갑으로 test USDC를 받아 결제까지 갑니다. 수수료는 플랫폼이 냅니다.</p></div><div class="evn">0 SOL<small>구매자가 내는 수수료</small></div></div>
+      <div class="row"><div><h3>슈퍼팀 코리아<small>이어지는 온체인 활동</small></h3><p>대화에서 카드, 구매까지 끊기지 않습니다. 구매는 모두 devnet 실거래이고 건수는 첫 화면에 공개됩니다.</p></div><div class="evn">6건<small>배포본에서 끝난 구매<br>창작자 몫 32.30 tUSDC</small></div></div>
+      <div class="row"><div><h3>Draper X Ventures<small>늘어나는 구조</small></h3><p>캐릭터, 상품, 배분이 데이터라서 코드를 고치지 않고 새 캐릭터를 올립니다.</p></div><div class="evn">4.00 tUSDC<small>등록 캐릭터 '루멘'의 배포본 판매</small></div></div>
+      <div class="row"><div><h3>부산테크노파크<small>기존 IP의 AI 전환</small></h3><p>그림 한 장과 설정 글에서 마법사로 대화와 판매까지 갑니다. 솔루미도 원화 한&nbsp;장에서 만들었습니다.</p></div><div class="evn">7단계<small>등록에서 판매까지</small></div></div>
+      <div class="row"><div><h3>부산광역시<small>해외 팬</small></h3><p>지역 기업의 캐릭터를 올리면 해외 팬이 한국어 · 영어 · 일본어로 대화하고 삽니다. 화면도 세&nbsp;언어입니다.</p></div><div class="evn">ko · en · ja<small>대화와 화면</small></div></div>
+    </div>
+  </div>
+  <div class="foot"><span class="mark"><svg><use href="#star"/></svg>Solive</span><span>13</span></div>
+</section>
+
+<!-- 14 -->
+<section class="slide">
+  <p class="kicker">검증 결과</p>
+  <h1>돌려 본 것만 적었습니다.</h1>
+  <div class="res">
+    <div><div class="v">6<small> 건</small></div><h3>배포본에서 끝난 구매</h3><p>합계 34 tUSDC, 그중 창작자 몫이 32.30 tUSDC입니다. 시험 거래도 빼지 않고 센 숫자입니다.</p></div>
+    <table>
+      <tr><td>단위 시험</td><td>434 / 434</td><td>모두 통과했습니다.</td></tr>
+      <tr><td>브라우저 시험</td><td>47 / 47</td><td>대역 서버에 붙여 로딩 9, 방 11, 보관함 18개. 배포본 랜딩 9개.</td></tr>
+      <tr><td>devnet 거래 서명</td><td>38</td><td>로컬 26건, 배포본 12건. 전부 문서에 Explorer 링크로 남겼습니다.</td></tr>
+    </table>
+  </div>
+  <div class="txs">
+    <div><img src="img/ev-band.jpg" width="540" style="border-radius:10px; border:1px solid var(--line)" alt=""><p class="cap">랜딩 첫 화면의 공개 지표 (2026-12-08)</p></div>
+    <table>
+      <tr><td>겨울 보이스팩</td><td>10.00</td><td><a href="https://explorer.solana.com/tx/3978u1rGnSb5rTjocTEEAkyLr4Zv4cNK6Sc6KKD4spuM4Lq6g99FoXg2wbZSkTR1edsPH322HKxcDPpecgejtR45?cluster=devnet">3978u1rG…ejtR45</a></td><td>스티커 팩</td><td>2.00</td><td><a href="https://explorer.solana.com/tx/vwq3w1Howj2ui6v7KSPkiPpGoYTySFYHxemtSvJa41u2j2Wp4kfC9vdYXogxCU15ChsrBpJ985HQ7emiRVJRhRj?cluster=devnet">vwq3w1Ho…RVJRhRj</a></td></tr>
+      <tr><td>겨울 보이스팩</td><td>10.00</td><td><a href="https://explorer.solana.com/tx/47qs56X3CeFAGPBTH3aieYAT5J4Xiz8663ocFDCsB91XzSanptnv8dAUmzCK2jd4VUEhZW228cTfaHDJWsthkPkK?cluster=devnet">47qs56X3…sthkPkK</a></td><td>이름 불러 주는 보이스</td><td>5.00</td><td><a href="https://explorer.solana.com/tx/4EJ82hCk5p7Jgw9y96B1Rpx5byJjMqzq7JJhUeKWEnT9VBLGKGwxnV8FWaGoAgfKRkg6EAcswECCzmTRkDmT6GBz?cluster=devnet">4EJ82hCk…DmT6GBz</a></td></tr>
+      <tr><td>프리미엄 배경화면</td><td>3.00</td><td><a href="https://explorer.solana.com/tx/2NQFXhZee7qvKPYP4m6Ptqaca5ZCENnyLTR1Sa9i8Uz1jos2m4TZGNPYwK4JBE4Fy9y96sUuiaJ9CQqNyr1mWQKr?cluster=devnet">2NQFXhZe…r1mWQKr</a></td><td>등록 캐릭터 '루멘' 이미지 세트</td><td>4.00</td><td><a href="https://explorer.solana.com/tx/5EERFTSxnRjY3FY5pHDtPJMr4sSL1hzvj5bFg4mP8jCABm7AUE9e6kdYvUdSh7eKUNh6obHe2W6FeuLYcLgb3A8b?cluster=devnet">5EERFTSx…Lgb3A8b</a></td></tr>
+    </table>
+  </div>
+  <div class="foot"><span class="mark"><svg><use href="#star"/></svg>Solive</span><span>14</span></div>
+</section>
+
+<!-- 15 -->
+<section class="slide">
+  <p class="kicker">사업 모델과 다음 단계</p>
+  <h1>수익은 <em>판매의 5%</em>에서 시작합니다.<br>다음은 부산 실증입니다.</h1>
+  <div class="biz">
+    <div>
+      <h3>수익</h3>
+      <div class="rev"><b>플랫폼 몫 5%<span>구현됨 · devnet</span></b><p>모든 판매에서 같은 거래 안에 자동으로 나뉩니다.</p></div>
+      <div class="rev" style="border-bottom:1px solid var(--line)"><b>B2B 전환<span>계획</span></b><p>기존 캐릭터 IP를 대화하고 파는 캐릭터로 바꿔 주는 일입니다. 그림과 움직임 제작, 상품 등록, 목소리 권한 정리. 가격은 아직 정하지 않았습니다.</p></div>
+    </div>
+    <div>
+      <h3>단계</h3>
+      <div class="road">
+        <div><b>지금</b><i>해커톤 · devnet</i><p>솔루미 1명과 등록 마법사. 데모 지갑으로 누구나 해 볼 수 있습니다.</p></div>
+        <div><b>부산 실증</b><i>계획</i><p>부산의 캐릭터 IP 기업 몇 곳의 캐릭터를 올려 팬 반응과 판매를 봅니다.</p></div>
+        <div><b>메인넷</b><i>계획</i><p>아래 일을 마친 뒤 USDC 실결제로 갑니다. 지금 코드에는 메인넷 결제가 없습니다.</p></div>
+      </div>
+      <div class="todo">
+        <h3>메인넷 전에 할 일</h3>
+        <ul>
+          <li>결제, 정산, 환불에 관한 법률과 세금 검토</li>
+          <li>등록 캐릭터의 그림과 설정 권리를 확인하는 검수 도구</li>
+          <li>목소리 권한 절차 (지금은 기본 목소리 1개)</li>
+          <li>Phantom 같은 실제 확장 지갑으로 결제 시험</li>
+          <li>만료되거나 취소된 주문을 체인에서 한 번 더 확인하는 정리 작업</li>
+          <li>수수료를 내는 플랫폼 지갑의 SOL 자동 충전</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <p style="position:absolute; left:112px; bottom:92px; font-size:20px; color:var(--faint)">실증 상대와 일정은 아직 정해지지 않았습니다.</p>
+  <div class="foot"><span class="mark"><svg><use href="#star"/></svg>Solive</span><span>15</span></div>
+</section>
+
+<!-- 16 -->
+<section class="slide">
+  <p class="kicker">링크</p>
+  <h1>지갑 설치 없이 지금 해 볼 수 있습니다.</h1>
+  <div class="links">
+    <dl>
+      <dt>LIVE · DEVNET</dt>
+      <dd><a href="https://solive.pokkilab.workers.dev">solive.pokkilab.workers.dev</a><small>오른쪽 위 지갑 연결 → 데모 지갑 → test USDC 받기 → 솔루미에게 "스티커 있어?"</small></dd>
+      <dt>SOURCE</dt>
+      <dd><a href="https://github.com/ang562112/solive">github.com/ang562112/solive</a></dd>
+      <dt>대표 거래 · SOLANA EXPLORER (DEVNET)</dt>
+      <dd class="sm"><a href="https://explorer.solana.com/tx/3978u1rGnSb5rTjocTEEAkyLr4Zv4cNK6Sc6KKD4spuM4Lq6g99FoXg2wbZSkTR1edsPH322HKxcDPpecgejtR45?cluster=devnet">explorer.solana.com/tx/3978u1rGnSb5rTjocTEEAkyLr4Zv4cNK6Sc6KKD4spuM4Lq6g99FoXg2wbZSkTR1edsPH322HKxcDPpecgejtR45?cluster=devnet</a><small>겨울 보이스팩 10 tUSDC → 7.00 / 2.50 / 0.50</small></dd>
+    </dl>
+    <div>
+      <img class="mini" src="img/mini.png" alt="">
+      <p style="text-align:center; font: italic 500 34px/1.2 var(--font-title); color: var(--gold)">Bring Characters to Life.</p>
+    </div>
+  </div>
+  <div class="foot"><span class="mark"><svg><use href="#star"/></svg>Solive</span><span>16</span></div>
+</section>
+
+</body>
+</html>

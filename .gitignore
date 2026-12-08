@@ -1,0 +1,20 @@
+node_modules/
+.wrangler/
+.superpowers/
+*.log
+.DS_Store
+
+# secrets (keep .env.example)
+.dev.vars
+.dev.vars.*
+.env
+.env.*
+!.env.example
+
+# generated
+public/app.js
+assets-private/
+scripts/character/raw/
+
+# user-supplied original spec & art (old project name) — kept local only
+docs/ref/

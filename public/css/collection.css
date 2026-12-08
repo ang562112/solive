@@ -1,0 +1,536 @@
+/* My Collection (#/collection, Task 10 · I10). Scoped to .page--collection; the larger-picture sheet lives in <body>, so
+   it is dialog.sheet--vault-shot. Colours: only the six brand variables (mixed with color-mix), as in styles.css.
+   Small text: never under 12 px, never under 62 % of --text (≈ 6:1 or more on the glass panel; review r1 #6). */
+
+.page--collection .vault { display: grid; gap: clamp(18px, 2.4vw, 28px); }
+/* Korean: break between words, not inside them ("보이스팩" stays whole) */
+.page--collection .vault:lang(ko) { word-break: keep-all; overflow-wrap: anywhere; }
+
+/* ── top ── */
+
+.page--collection .vault-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding: 4px 2px 0;
+}
+.page--collection .vault-top__eyebrow {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.page--collection .vault-top__title { font-size: clamp(36px, 4.6vw, 56px); }
+.page--collection .vault-top__sub {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 0 0 6px;
+  font-size: 14px;
+  color: color-mix(in srgb, var(--text) 66%, transparent);
+}
+.page--collection .vault-top__wallet {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  border: 1px solid color-mix(in srgb, var(--primary) 28%, transparent);
+  background: color-mix(in srgb, var(--surface) 60%, transparent);
+}
+.page--collection .vault-top__wallet[hidden] { display: none; }
+
+/* ── layout: purchases · history (sticky beside them on wide screens) ── */
+
+.page--collection .vault-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(340px, 420px);
+  gap: 24px;
+  align-items: start;
+}
+.page--collection .vault-items { display: grid; gap: 22px; min-width: 0; }
+.page--collection .vault-side { position: sticky; top: calc(var(--header-h) + 20px); min-width: 0; }
+
+@media (max-width: 1180px) {
+  .page--collection .vault-grid { grid-template-columns: minmax(0, 1fr); }
+  .page--collection .vault-side { position: static; }
+}
+
+/* ── one purchase ── */
+
+.page--collection .vault-item {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+  padding: clamp(18px, 2.2vw, 28px);
+}
+.page--collection .vault-item__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px 20px;
+}
+.page--collection .vault-item__kind {
+  margin: 0 0 4px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--primary) 82%, var(--text));
+}
+.page--collection .vault-item__title { font-size: clamp(25px, 2.4vw, 31px); }
+.page--collection .vault-item__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  font-size: 13px;
+  color: color-mix(in srgb, var(--text) 72%, transparent);
+}
+.page--collection .vault-item__none { margin: 0; }
+
+.page--collection .vault-icon,
+.page--collection .vault-track__icon { display: inline-flex; }
+.page--collection .vault-icon svg,
+.page--collection .vault-track__icon svg { display: block; }
+
+/* receipt link (Explorer, devnet) */
+.page--collection .vault-receipt {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gold);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.page--collection .vault-receipt:hover { color: color-mix(in srgb, var(--gold) 72%, var(--text)); text-decoration: underline; }
+.page--collection .vault-receipt__sig { font-family: var(--font-mono); font-size: 12px; font-weight: 500; }
+
+/* loading shimmer for pictures still on their way */
+@keyframes vault-shimmer {
+  from { background-position: 120% 0; }
+  to { background-position: -20% 0; }
+}
+.page--collection [data-state="loading"].vault-wall__frame,
+.page--collection [data-state="loading"].vault-shot {
+  background:
+    linear-gradient(100deg, transparent 30%, color-mix(in srgb, var(--primary) 12%, transparent) 50%, transparent 70%) 0 0 / 220% 100%,
+    color-mix(in srgb, var(--surface) 86%, transparent);
+  animation: vault-shimmer 1.4s linear infinite;
+}
+
+/* a picture shows only once it decoded: no broken-picture icon or alt text over the shimmer or the stripes
+   (review r1 #1); boxes not near the screen yet stay plain (nothing is downloaded for them) */
+.page--collection .vault-shot:not([data-state="ok"]) img,
+.page--collection .vault-wall__frame:not([data-state="ok"]) img { visibility: hidden; }
+
+/* "not delivered" marker on a picture */
+.page--collection .vault-wall__missing,
+.page--collection .vault-shot__missing { display: none; }
+.page--collection [data-state="failed"] > .vault-wall__missing,
+.page--collection [data-state="failed"] > .vault-shot__missing {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 8px;
+  font-size: 13px;
+  text-align: center;
+  color: var(--gold);
+  background: repeating-linear-gradient(135deg,
+    color-mix(in srgb, var(--gold) 7%, transparent) 0 10px, transparent 10px 20px);
+}
+
+/* ── delivery failure: download again + refund policy ── */
+
+.page--collection .vault-fail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px 16px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--gold) 48%, transparent);
+  background: color-mix(in srgb, var(--gold) 8%, transparent);
+}
+.page--collection .vault-fail[hidden] { display: none; }
+.page--collection .vault-fail__main { display: flex; align-items: flex-start; gap: 12px; min-width: 0; }
+.page--collection .vault-fail__icon { flex: none; margin-top: 1px; color: var(--gold); display: inline-flex; }
+.page--collection .vault-fail__title { display: block; font-weight: 650; }
+.page--collection .vault-fail__text p { margin: 2px 0 0; font-size: 13.5px; color: color-mix(in srgb, var(--text) 70%, transparent); }
+.page--collection .vault-fail__policy {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding-top: 10px;
+  border-top: 1px dashed color-mix(in srgb, var(--gold) 32%, transparent);
+  font-size: 12.5px;
+  color: color-mix(in srgb, var(--text) 70%, transparent);
+}
+.page--collection .vault-fail__policy strong { color: var(--gold); font-weight: 600; }
+
+/* ── made to order (Task F1): a voice still being made, or one that could not be made ── */
+
+.page--collection .vault-made {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
+  background: color-mix(in srgb, var(--primary) 7%, transparent);
+}
+.page--collection .vault-made--failed { border-color: color-mix(in srgb, var(--gold) 48%, transparent); background: color-mix(in srgb, var(--gold) 8%, transparent); }
+.page--collection .vault-made__text { flex: 1 1 220px; margin: 0; font-size: 14px; }
+/* its one track is named by the name itself; a long Latin name wraps instead of being cut (F1 review m5) */
+.page--collection .vault-item--personal .vault-track__name { white-space: normal; overflow-wrap: anywhere; text-overflow: clip; }
+.page--collection .vault-made .vault-fail__policy { flex-basis: 100%; }
+.page--collection .vault-made__spin {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid color-mix(in srgb, var(--primary) 25%, transparent);
+  border-top-color: var(--primary);
+  animation: vault-spin 0.8s linear infinite;
+}
+@keyframes vault-spin { to { transform: rotate(360deg); } }
+
+/* ── voice pack: cover + track list ── */
+
+.page--collection .vault-voice {
+  display: grid;
+  grid-template-columns: clamp(150px, 17vw, 208px) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(16px, 2.4vw, 28px);
+}
+.page--collection .vault-voice__aside { display: grid; gap: 12px; align-content: start; min-width: 0; }
+.page--collection .vault-voice__summary {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  font-size: 13px;
+  color: color-mix(in srgb, var(--text) 72%, transparent);
+}
+.page--collection .vault-voice__summary strong { font-weight: 600; color: var(--text); }
+.page--collection .vault-voice__cover {
+  aspect-ratio: 1;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--gold) 36%, transparent);
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
+  box-shadow: 0 22px 44px -26px color-mix(in srgb, var(--bg) 80%, black);
+}
+.page--collection .vault-voice__cover img { width: 100%; height: 100%; object-fit: cover; }
+.page--collection .vault-voice__star { color: var(--gold); }
+
+.page--collection .vault-tracks { list-style: none; margin: 0; padding: 0; display: grid; }
+.page--collection .vault-track {
+  --p: 0;
+  display: grid;
+  grid-template-columns: 40px 24px minmax(0, 1fr) minmax(56px, 150px) 44px 34px;
+  grid-template-areas: "play no name bar time dl";
+  align-items: center;
+  gap: 12px;
+  min-height: 54px;
+  padding: 5px 8px 5px 5px;
+  border-radius: 12px;
+  border-bottom: 1px solid color-mix(in srgb, var(--primary) 12%, transparent);
+  transition: background-color 0.2s;
+}
+.page--collection .vault-track:last-child { border-bottom-color: transparent; }
+.page--collection .vault-track.is-playing {
+  background: color-mix(in srgb, var(--primary) 12%, transparent);
+  border-bottom-color: transparent;
+}
+.page--collection .vault-track__play {
+  grid-area: play;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--primary) 46%, transparent);
+  background: color-mix(in srgb, var(--primary) 14%, transparent);
+  color: var(--text);
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.12s;
+}
+.page--collection .vault-track__play:hover:not(:disabled) { background: color-mix(in srgb, var(--primary) 28%, transparent); }
+.page--collection .vault-track__play:active:not(:disabled) { transform: scale(0.95); }
+.page--collection .vault-track__play:disabled { opacity: 0.38; cursor: default; }
+.page--collection .vault-track.is-playing .vault-track__play {
+  color: var(--bg);
+  border-color: transparent;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--primary) 80%, var(--text)), var(--secondary));
+}
+.page--collection .vault-track__icon--pause,
+.page--collection .vault-track.is-playing .vault-track__icon--play { display: none; }
+.page--collection .vault-track.is-playing .vault-track__icon--pause { display: inline-flex; }
+.page--collection .vault-track__no { grid-area: no; font-size: 12.5px; color: color-mix(in srgb, var(--text) 66%, transparent); }
+.page--collection .vault-track__name {
+  grid-area: name;
+  min-width: 0;
+  overflow: hidden;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.page--collection .vault-track__bar {
+  grid-area: bar;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--text) 12%, transparent);
+}
+.page--collection .vault-track__bar i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: scaleX(var(--p));
+  transform-origin: left center;
+  background: linear-gradient(90deg, var(--secondary), var(--primary), var(--gold));
+}
+.page--collection .vault-track__time {
+  grid-area: time;
+  font-size: 12.5px;
+  text-align: right;
+  color: color-mix(in srgb, var(--text) 70%, transparent);
+}
+.page--collection .vault-track__dl {
+  grid-area: dl;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  color: color-mix(in srgb, var(--text) 74%, transparent);
+}
+.page--collection .vault-track__dl[href]:hover { color: var(--text); background: color-mix(in srgb, var(--primary) 14%, transparent); }
+.page--collection .vault-track__dl[aria-disabled="true"] { opacity: 0.3; }
+/* a track asked for when it was pressed: the button breathes until the sound starts */
+@keyframes vault-pulse { 50% { opacity: 0.5; } }
+.page--collection .vault-track[data-state="loading"] .vault-track__play { animation: vault-pulse 1s ease-in-out infinite; }
+.page--collection .vault-track[data-state="loading"] .vault-track__name { opacity: 0.72; }
+.page--collection .vault-track[data-state="failed"] .vault-track__name { opacity: 0.55; text-decoration: line-through; }
+.page--collection .vault-track[data-state="failed"] .vault-track__time { color: var(--gold); white-space: nowrap; }
+
+/* ── wallpaper: desktop + phone side by side (same height), two download buttons ── */
+
+.page--collection .vault-wallpaper { display: grid; gap: 16px; }
+.page--collection .vault-wall { display: grid; gap: clamp(10px, 1.6vw, 18px); align-items: end; }
+/* (16/9) / (9/19.5) ≈ 3.85 → equal heights */
+.page--collection .vault-wall--pair { grid-template-columns: minmax(0, 3.85fr) minmax(0, 1fr); }
+.page--collection .vault-wall__frame {
+  position: relative;
+  overflow: hidden;
+  margin: 0;
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--primary) 24%, transparent);
+  background: color-mix(in srgb, var(--surface) 86%, transparent);
+  box-shadow: 0 24px 46px -30px color-mix(in srgb, var(--bg) 85%, black);
+}
+.page--collection .vault-wall__frame img { width: 100%; height: 100%; object-fit: cover; }
+.page--collection .vault-wall__frame--desktop { aspect-ratio: 16 / 9; }
+.page--collection .vault-wall__frame--phone {
+  aspect-ratio: 9 / 19.5;
+  border-radius: clamp(12px, 1.6vw, 20px);
+  border: 3px solid color-mix(in srgb, var(--text) 16%, var(--bg));
+}
+.page--collection .vault-wall:not(.vault-wall--pair) .vault-wall__frame--phone { width: min(240px, 60%); }
+.page--collection .vault-wall__actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.page--collection .vault-dl { flex: 0 1 auto; }
+.page--collection .vault-dl__sub { font-size: 12px; font-weight: 500; opacity: 0.86; }
+.page--collection .vault-dl[aria-disabled="true"] { opacity: 0.5; pointer-events: none; }
+
+/* ── collection / image set: gallery (first picture large when there are 5+) ── */
+
+.page--collection .vault-gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.page--collection .vault-shot {
+  position: relative;
+  display: block;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--primary) 22%, transparent);
+  background: color-mix(in srgb, var(--surface) 86%, transparent);
+  color: var(--text);
+  cursor: zoom-in;
+}
+.page--collection .vault-shot:disabled { cursor: default; }
+.page--collection .vault-shot img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+.page--collection .vault-shot:hover:not(:disabled) img { transform: scale(1.03); }
+.page--collection .vault-shot--lead { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; }
+/* square pictures (sticker pack, profile icons): square tiles, nothing cut off; the page adds the class once a picture
+   is decoded (collection.js shotShape). The large first tile already spans two square rows. */
+.page--collection .vault-shot--square { aspect-ratio: 1; }
+.page--collection .vault-shot--lead.vault-shot--square { aspect-ratio: auto; }
+.page--collection .vault-shot--card { border-color: color-mix(in srgb, var(--gold) 58%, transparent); }
+.page--collection .vault-shot__label {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: color-mix(in srgb, var(--text) 88%, transparent);
+  background: color-mix(in srgb, var(--bg) 66%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.page--collection .vault-shot--card .vault-shot__label { color: var(--gold); }
+.page--collection .vault-shot:not([data-state="ok"]) .vault-shot__label { display: none; }
+
+.page--collection .vault-files { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* ── purchase history ── */
+
+.page--collection .vault-history { display: grid; gap: 12px; padding: 20px 20px 16px; }
+.page--collection .vault-history__title { font-size: 25px; }
+.page--collection .vault-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.page--collection .vault-table thead th {
+  padding: 0 6px 8px;
+  text-align: left;
+  font: 600 12px/1.4 var(--font-body);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--text) 70%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--primary) 22%, transparent);
+}
+.page--collection .vault-table td,
+.page--collection .vault-table tbody th {
+  padding: 12px 6px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid color-mix(in srgb, var(--primary) 12%, transparent);
+}
+.page--collection .vault-table tbody tr:last-child > * { border-bottom: 0; }
+.page--collection .vault-table tbody th { font-weight: 600; }
+.page--collection .vault-table__date { font-size: 12.5px; color: color-mix(in srgb, var(--text) 72%, transparent); white-space: nowrap; }
+.page--collection .vault-table__time { display: block; }
+.page--collection .vault-table .vault-table__h--amount,
+.page--collection .vault-table .vault-table__amount { text-align: right; }
+.page--collection .vault-table__amount { color: var(--gold); }
+.page--collection .vault-table .vault-table__h--receipt,
+.page--collection .vault-table .vault-table__receipt { text-align: right; }
+.page--collection .vault-history__note { margin: 0; font-size: 12.5px; color: color-mix(in srgb, var(--text) 70%, transparent); }
+
+/* ── signed out · empty · error ── */
+
+.page--collection .vault-gate,
+.page--collection .vault-empty {
+  max-width: 640px;
+  margin: clamp(24px, 8vh, 96px) auto;
+  padding: clamp(32px, 6vw, 56px) clamp(20px, 5vw, 48px);
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  text-align: center;
+}
+.page--collection .vault-empty { margin-top: 0; }
+.page--collection .vault-gate__star {
+  display: inline-flex;
+  color: var(--gold);
+  filter: drop-shadow(0 0 18px color-mix(in srgb, var(--gold) 50%, transparent));
+}
+.page--collection .vault-gate .vault-top__eyebrow { margin: 4px 0 0; }
+.page--collection .vault-gate__title { font-size: clamp(28px, 4vw, 40px); }
+.page--collection .vault-gate__text { max-width: 46ch; margin: 0; color: color-mix(in srgb, var(--text) 66%, transparent); }
+.page--collection .vault-gate__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 8px; }
+.page--collection .vault-loading { margin: 48px 0; text-align: center; color: color-mix(in srgb, var(--text) 70%, transparent); }
+
+/* ── larger picture (sheet in <body>) ── */
+
+dialog.sheet--vault-shot { width: min(880px, calc(100vw - 32px)); }
+dialog.sheet--vault-shot .vault-lightbox { display: grid; gap: 12px; margin: 0; }
+dialog.sheet--vault-shot .vault-lightbox img {
+  width: auto;
+  max-width: 100%;
+  max-height: min(68vh, 860px);
+  margin: 0 auto;
+  border-radius: 12px;
+  object-fit: contain;
+}
+dialog.sheet--vault-shot .vault-lightbox__bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+dialog.sheet--vault-shot .vault-lightbox__label { font-family: var(--font-title); font-size: 19px; color: var(--gold); }
+dialog.sheet--vault-shot .vault-icon { display: inline-flex; }
+
+/* ── tablets and phones ── */
+
+@media (max-width: 720px) {
+  .page--collection .vault-voice { grid-template-columns: 1fr; }
+  .page--collection .vault-voice__aside { grid-template-columns: 96px minmax(0, 1fr); align-items: center; gap: 14px; }
+  .page--collection .vault-track {
+    grid-template-columns: 40px minmax(0, 1fr) auto 34px;
+    grid-template-areas:
+      "play name time dl"
+      "play bar bar dl";
+    row-gap: 6px;
+    column-gap: 10px;
+  }
+  .page--collection .vault-track__no { display: none; }
+}
+
+@media (max-width: 560px) {
+  .page--collection .vault-item { padding: 16px; }
+  .page--collection .vault-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .page--collection .vault-shot--lead { grid-row: auto; aspect-ratio: 4 / 5; }
+  .page--collection .vault-shot--lead.vault-shot--square { aspect-ratio: 1; }
+  .page--collection .vault-fail { grid-template-columns: 1fr; }
+  .page--collection .vault-fail__retry { justify-self: start; }
+  .page--collection .vault-dl { flex: 1 1 auto; }
+  .page--collection .vault-history { padding: 16px; }
+  /* history rows: product · amount / date · receipt */
+  .page--collection .vault-table thead {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+  }
+  .page--collection .vault-table,
+  .page--collection .vault-table tbody { display: block; }
+  .page--collection .vault-table tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "product amount" "date receipt";
+    gap: 4px 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--primary) 12%, transparent);
+  }
+  .page--collection .vault-table tbody tr:last-child { border-bottom: 0; }
+  .page--collection .vault-table td,
+  .page--collection .vault-table tbody th { padding: 0; border: 0; }
+  .page--collection .vault-table tbody th { grid-area: product; }
+  .page--collection .vault-table__amount { grid-area: amount; }
+  .page--collection .vault-table__date { grid-area: date; }
+  .page--collection .vault-table__receipt { grid-area: receipt; }
+  .page--collection .vault-table__time { display: inline; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page--collection [data-state="loading"].vault-wall__frame,
+  .page--collection [data-state="loading"].vault-shot { animation: none; }
+  .page--collection .vault-shot img { transition: none; }
+  .page--collection .vault-track[data-state="loading"] .vault-track__play { animation: none; }
+  .page--collection .vault-made__spin { animation: none; }
+}
