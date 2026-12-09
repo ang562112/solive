@@ -2,6 +2,8 @@
 
 실제로 실행한 것만 적는다. 실행하지 않은 시험이나 devnet 거래는 적지 않는다.
 
+> 요약(2026-12-08, 배포본 버전 `e88044ec`): 단위 시험 434 / 434 통과. 브라우저 시험 47 / 47(대역 서버 로딩 9 · 방 11 · 보관함 18, 배포본 랜딩 9). devnet 거래 서명 38건(로컬 26 · 배포본 12)이고, 그중 배포본 paid 구매가 6건이다. 표는 맨 아래 [요약](#요약)에 있다. 그 아래는 날짜순 작업 기록이라 앞부분에는 막혔던 단계도 그대로 남아 있다.
+
 ## Task 2 — devnet 준비 (2026-12-07, 막힘)
 
 - `node --test test/solana-config.test.mjs` → 11개 통과 (devnet 전용 설정, 플랫폼 키 읽기, `.dev.vars`·`wrangler.toml` 쓰기 도우미).
@@ -635,3 +637,13 @@
 
 - 유사도가 깎인 곳은 주로 "tUSDC" 읽기와 숫자 · 한자 표기다(v3는 "tUSDC"를 ko 「시트 USB-C」, ja 「タストスト」로 읽음). 목소리 결은 귀로 비교하지 않았다.
 - 실서버에서 받은 목소리도 모두 `eleven_v4_turbo`였다: 로컬 0.5~1.4초(I9), 배포본 1.26~1.75초.
+
+## 제출 전 검수 (2026-12-09)
+
+배포본 버전 `e88044ec`와 공개 저장소 커밋 `6e7f394`로 다시 확인했다. 위 요약 숫자는 12-08 기준 그대로 두었다.
+
+- 공개 저장소를 새로 클론(로그인 없이 https): `npm ci` → `npm test` **434개 중 426 통과 · 0 실패 · 8 건너뜀**(유료 원본 `assets-private/`와 `.dev.vars`가 없어 건너뜀) → `npm run build` 됨.
+- 로컬 Worker(`wrangler dev --local`, RPC 중계) + `node scripts/e2e-pay.mjs`(서버 경유, 겨울 보이스팩): 받기 [QjKL…D1T4o](https://explorer.solana.com/tx/QjKLUj6F6BJgF64Lqr7PcifL8o2mHpht5XhNj3uo4bkM4u8mSkVLXLB7AJQp6ejckGJXSJyKZL5dyXoEFFD1T4o?cluster=devnet) → 제출 1.5초 뒤 **paid** [3xPt…8Nkv](https://explorer.solana.com/tx/3xPtjR15esD2VPAGyDpjgNZwMjiqF1waeHgybxYP7rCaFiQkUVribgG2oRk8X2ZsmZ5968v9RuGGGu9v7NkY8Nkv?cluster=devnet). 받는 쪽 잔액 +7.00 / +2.50 / +0.50, 보관함 6파일 · 영수증 확인, `ko-1.mp3` 200.
+- 배포본 `landing.spec` **9 / 9**(읽기 전용). 이때 찍은 `landing-desktop.png` · `landing-mobile.png` · `landing-stage-ja-360.png` · `explore-desktop.png` · `explore-mobile.png`로 `docs/screens/`를 바꿨다(굿즈 10종 · "외 9종"이 보인다).
+- 배포본 헤드리스 확인: 로딩 화면 0→100%(데스크톱 · 390px), 모든 경로 ko · en · ja에서 가로 넘침 · 깨진 그림 없음, 대화 3회(ko · en · ja)가 같은 언어로 답하고 상품 카드 · 목소리(200)가 나옴.
+- 재배포 7(2026-12-09, 버전 `a60369a2-593c-447b-87b8-ce6fe08d85ae`): 이 검수에서 고친 `index.html`(og · twitter 태그를 절대 주소로)과 `css/room.css`(빈 오류 말풍선 숨김) 2개만 올렸다(44개는 그대로). `npm run build && wrangler deploy`만 했고 secret · 시드 · 마이그레이션 · `put-files` · 결제 · devnet 거래는 0이다. 배포본 `/` · `/css/room.css` · `/app.js` · `/img/brand/og.png`가 로컬과 바이트가 같다. 배포본 `landing.spec` **9 / 9**(읽기 전용).

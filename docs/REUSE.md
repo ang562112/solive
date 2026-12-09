@@ -71,7 +71,7 @@ Solive는 새 폴더에서 만들었다. 다른 프로젝트의 파일은 복사
 | `scripts/character/src/common-new.txt` · `common-edit.txt` | 같은 폴더의 같은 이름 | 솔루미 원화 디자인(머리·눈·머리핀·의상)으로 다시 씀 |
 | `scripts/character/build-assets.mjs` | `agent-id-lounge/character/build-assets.mjs` | 손바닥 홀로그램 자세 제거, 원본 크기 확인, 구도 자르기, 웃음·놀람 반응 표정의 입 마스크 |
 
-그림 자체는 새로 만들었다. 사용자가 준 원화(`docs/ref/solumi-fullbody.webp`)를 참고로 Codex 이미지 생성으로 14컷과 방 배경을 그렸다. 라운지 캐릭터 그림은 쓰지 않았다. 솔루미가 움직일 때 쓰는 부품 아틀라스(`public/img/solumi/upper_body.webp`)는 그중 대기 컷을 층으로 나눈 것이다(Task V·VB, 1-3절).
+그림 자체는 새로 만들었다. 사용자가 준 원화(저장소에는 넣지 않음)를 참고로 Codex 이미지 생성으로 14컷과 방 배경을 그렸다. 라운지 캐릭터 그림은 쓰지 않았다. 솔루미가 움직일 때 쓰는 부품 아틀라스(`public/img/solumi/upper_body.webp`)는 그중 대기 컷을 층으로 나눈 것이다(1-3절).
 `scripts/products/gen.sh`(상품 그림)는 위 `gen.sh`와 같은 방식으로 새로 쓴 파일이다.
 
 ## 3. 대화 스트림과 하루 상한 — `src/worker/chat.js`, `src/worker/usage.js`
@@ -97,7 +97,7 @@ Solive는 새 폴더에서 만들었다. 다른 프로젝트의 파일은 복사
 ## 5. 가져온 것이 아닌 자산
 
 - 목소리: 라운지 캐릭터에 쓰던 ElevenLabs 목소리 ID를 솔루미 목소리로 쓴다(사용자 지시, [DESIGN.md](DESIGN.md) §6). ElevenLabs 목소리 칸이 차 있어 새 목소리는 만들지 않았다.
-- 음성팩 6개는 그 목소리로 새로 만들었다(`scripts/voicepack.mjs`).
+- 음성팩 3종(대사 15개)은 그 목소리로 새로 만들었다(`scripts/voicepack.mjs`). 이름 보이스는 주문마다 그 목소리로 새로 만든다.
 - 배경화면·컬렉션 그림은 Codex 이미지 생성으로 새로 그렸다(`scripts/products/`).
 - 별 로고(`public/img/brand/star.svg`)는 손으로 쓴 SVG다.
 

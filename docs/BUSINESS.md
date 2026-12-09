@@ -56,7 +56,7 @@ Solive는 캐릭터가 예쁜 서비스가 아니라, 캐릭터로 창작자가 
 
 배분을 따로 만들 필요가 없었다. 표준 토큰 프로그램의 `transferChecked` 여러 개와 메모를 한 거래에 넣으면 모두 되거나 모두 안 된다. 정산 전용 프로그램(Rust·Anchor)은 쓰지 않았다. 이체와 주문 메모는 체인에 남아서 원작자·제작자·플랫폼이 같은 기록을 본다.
 
-devnet에서 잰 수수료와 시간은 이렇다. 받는 사람 3명 + 메모 구조의 시험 거래 하나에 수수료가 10000 lamports였다([2R7N…KDJA](https://explorer.solana.com/tx/2R7NbpW3GjXTSTe76BMHH9iaczZArDWB4QrHLT3XKgYaNMidPNMBJJtst96Srchqr73C56gWB5HjnryZoTGmKDJA?cluster=devnet), 서버 없이 직접 보낸 거래). 수수료는 플랫폼이 내서 구매자는 SOL이 없어도 된다. 로컬 Worker로 보낸 주문은 제출 1.5초 뒤 paid가 됐다(Task 4).
+devnet에서 잰 수수료와 시간은 이렇다. 받는 사람 3명 + 메모 구조의 시험 거래 하나에 수수료가 10000 lamports였다([2R7N…KDJA](https://explorer.solana.com/tx/2R7NbpW3GjXTSTe76BMHH9iaczZArDWB4QrHLT3XKgYaNMidPNMBJJtst96Srchqr73C56gWB5HjnryZoTGmKDJA?cluster=devnet), 서버 없이 직접 보낸 거래). 수수료는 플랫폼이 내서 구매자는 SOL이 없어도 된다. 로컬 Worker로 보낸 주문은 제출 1.5초 뒤 paid가 됐다.
 
 토큰은 표준 SPL 토큰(소수점 6자리)이다. mint 주소는 설정 값(`MINT`)이라 코드에 박혀 있지 않다. 메인넷 전환은 위 "글로벌"의 조건을 채운 뒤의 일이다.
 
@@ -67,4 +67,4 @@ devnet에서 잰 수수료와 시간은 이렇다. 받는 사람 3명 + 메모 �
 - 메인넷 실결제를 하려면 결제·정산·환불에 관한 법률과 세금 검토가 필요하다. 아직 하지 않았다.
 - 등록 캐릭터의 그림과 설정에 대한 권리 확인(검수)이 없다.
 - 대화 모델과 목소리 비용은 방문자마다 하루 상한으로 막고 있다. 실제 운영 비용은 재지 않았다.
-- 해커톤의 기존 작업 재사용 규칙은 확인 중이다([REUSE.md](REUSE.md)).
+- 다른 프로젝트에서 가져온 코드는 [REUSE.md](REUSE.md)에 밝혀 두었다.

@@ -7,6 +7,9 @@ const { chromium } = require(process.env.PLAYWRIGHT_CORE || '/Users/pokki/Deskto
   const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
   await page.goto('file://' + path.join(__dirname, 'deck.html'), { waitUntil: 'load' });
   await page.evaluate(() => Promise.all([...document.images].map(i => i.decode().catch(() => {}))));
+  // Body text is Pretendard from fonts/ (OFL): Chrome embeds it in the PDF, so the Korean text stays searchable.
+  const fonts = await page.evaluate(async () => { await document.fonts.ready; return [...document.fonts].filter(f => f.status !== 'loaded' && f.status !== 'unloaded').map(f => f.family + ' ' + f.weight + ' ' + f.status); });
+  if (fonts.length) console.log('fonts not loaded:', fonts);
   const bad = await page.evaluate(() => [...document.images].filter(i => !i.naturalWidth).map(i => i.getAttribute('src')));
   const over = await page.evaluate(() => [...document.querySelectorAll('.slide')].map((s, i) => {
     const r = s.getBoundingClientRect(); let worst = 0, who = '';

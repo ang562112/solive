@@ -13,9 +13,10 @@ platform's 5% is fixed. The server reads the transaction back from the chain and
 "purchased". Any creator can register a character and sell image sets the same way. Built for the 2026 Busan
 Blockchain Hackathon, Track 02 Solana Venture. Devnet only: there is no mainnet payment code.
 
-Demo (devnet): https://solive.pokkilab.workers.dev (deployed 2026-12-07). The landing, room, collection and wizard e2e
-passed against it, with three paid devnet purchases (two Solumi products, one registered character) — see
-[docs/TEST-RESULTS.md](docs/TEST-RESULTS.md).
+Demo (devnet): https://solive.pokkilab.workers.dev (first deployed 2026-12-07 and redeployed several times since; the
+live version is `a60369a2` from 2026-12-09). The landing, room, collection and wizard e2e passed on the first deploy,
+and each redeploy re-checked page loads and what it changed. As of 2026-12-08 the deployed site has six paid devnet
+purchases (34 tUSDC in total) — see [docs/TEST-RESULTS.md](docs/TEST-RESULTS.md).
 
 ---
 
@@ -55,7 +56,7 @@ passed against it, with three paid devnet purchases (two Solumi products, one re
 | 환불 | 실제 환불 거래는 없다(devnet 시험 결제). 보관함의 전달 실패 안내에 환불 정책 문구가 있다. 문의 창구는 아직 정하지 않았다 |
 | 지갑 | 브라우저 데모 지갑과 Wallet Standard 지갑(Phantom 등)을 지원한다. **실제 Phantom 확장으로는 시험하지 않았다.** 데모 지갑과 가짜 Standard 지갑으로만 확인했다. 확장 지갑이 답하지 않으면 120초 뒤 "지갑에서 답이 오지 않았어요. 지갑 창을 확인하고 다시 해 주세요."가 나온다 |
 | 스스로 방송하는 지갑 | 지원 범위 밖이다. 우리 지갑 계층은 `signTransaction`만 쓴다. 서명하면서 직접 체인에 보내는 지갑은 한계가 있다(PAYMENTS.md "한계") |
-| 배포 | 됐다. https://solive.pokkilab.workers.dev (devnet, 2026-12-07). 배포본에서 랜딩·방·보관함·마법사 e2e가 통과했고 paid 거래 3건이 나왔다. [docs/TEST-RESULTS.md](docs/TEST-RESULTS.md) "배포본" |
+| 배포 | 됐다. https://solive.pokkilab.workers.dev (devnet). 12-07에 처음 배포했고 12-09까지 여러 번 다시 배포했다(지금 버전 `a60369a2`). 첫 배포에서 랜딩·방·보관함·마법사 e2e가 통과했고, 다시 배포할 때마다 화면 로드와 바뀐 부분을 확인했다. 배포본 paid 거래는 6건(합계 34 tUSDC, 12-08 기준)이다. [docs/TEST-RESULTS.md](docs/TEST-RESULTS.md) "배포본"·"재배포" |
 | 만들지 않은 것 | NFT, 투자용 자체 토큰, 다중 캐릭터 마켓 고도화, 기업용 분석, 개인화 기억 |
 
 ## 화면
@@ -88,7 +89,7 @@ assets-private/  유료 원본 파일 (git 제외, 저장소에 없음)
 
 ## 로컬에서 실행
 
-Node 22.13 이상이 필요하다. `npx wrangler`는 Cloudflare에 로그인돼 있어야 한다(로컬 실행만이면 원격 자원은 쓰지 않는다).
+Node 22.13 이상이 필요하다. 로컬 실행(`--local`)에는 Cloudflare 로그인이 필요 없다. 로그인은 배포(원격 D1·KV·secret)에만 필요하다.
 
 ```sh
 npm i
@@ -96,6 +97,9 @@ npm i
 # 1. devnet 키·tUSDC mint·토큰 계정. 키는 .dev.vars(git 제외)에 쓰고 값은 출력하지 않는다.
 #    플랫폼 주소에 devnet SOL이 있어야 한다. 공용 airdrop은 막혀 있어 faucet.solana.com에서 받는다.
 node scripts/devnet-setup.mjs            # --dry-run 이면 보내지도 쓰지도 않는다
+#    공개 클론에는 .dev.vars 가 없어 이 명령이 멈춘다(exit 3). 그때는 --new-platform 으로 돌린다. 새 키를 .dev.vars 에
+#    쓰고 SOL 을 기다리며 멈춘다(exit 2). 출력된 주소로 faucet SOL 을 받은 뒤 다시 돌리면 새 mint 를 만들고
+#    seed/addresses.json 과 wrangler.toml 의 주소를 바꾼다.
 
 # 2. 로컬 D1 스키마와 시드
 npm run db:local && npm run seed:local
@@ -108,6 +112,7 @@ npm run build
 npm run dev                              # http://localhost:4400
 ```
 
+- 키 없이(`.dev.vars` 없이) 띄우면 랜딩·Explore·방 둘러보기·Studio 보기는 된다. 로그인·대화·결제 API는 503 `not_configured`를 낸다. 바로 써 보려면 배포본을 쓰면 된다.
 - `devnet-setup`은 상위 폴더의 `.env`에서 DGrid·ElevenLabs 키를 `.dev.vars`로 복사한다. 그 파일이 없으면 [.env.example](.env.example)의 이름대로 `.dev.vars`에 직접 넣는다.
 - **devnet RPC:** 공용 `api.devnet.solana.com`은 Worker가 보내는 요청(`CF-Worker` 머리글)을 HTTP 403으로 막는다. `wrangler dev`도 같다. `.dev.vars`에 Workers 요청을 받는 devnet RPC 주소를 `RPC_URL`로 넣는다(예: Helius devnet). 키가 든 주소라 비밀로 다룬다. 대안으로 `node scripts/dev-rpc-proxy.mjs`(이 컴퓨터에서만 쓰는 중계)를 켜고 `--var RPC_URL:http://127.0.0.1:<포트>`로 띄운다.
 - 포트를 바꾸면 상태 폴더도 따로 쓴다: `SOLIVE_STATE=.wrangler/state-4401 npm run db:local`, `node scripts/put-files.mjs --local --persist-to .wrangler/state-4401`.
@@ -118,7 +123,7 @@ npm run dev                              # http://localhost:4400
 ```sh
 npm test                                  # = node --test test/  (네트워크 없음, 가짜 rpc·가짜 D1)
 node --test test/no-secrets.test.mjs      # public/ 과 번들에 .dev.vars 값이 없는지
-node scripts/e2e-pay.mjs --direct         # devnet 실거래 1건 (데모 구매자 키, SOL·tUSDC 씀)
+node scripts/e2e-pay.mjs --direct         # devnet 실거래 1건 (데모 구매자 키, SOL·tUSDC 씀, test/fixtures/paid-tx.json 을 다시 씀)
 ```
 
 공개 저장소에는 유료 원본(`assets-private/`)과 `.dev.vars`가 없다. 그래서 클론에서는 이 둘을 읽는 시험 8개(`products-files` 6개, `no-secrets` 2개)를 건너뛰고(skip) 나머지는 그대로 돈다.
@@ -134,6 +139,7 @@ node --test test/e2e/room.spec.mjs                                   # BASE 없�
 BASE=http://127.0.0.1:4400 node --test --test-timeout=300000 test/e2e/room.spec.mjs   # 실서버
 ```
 
+- 브라우저 시험은 스크린숏을 `docs/screens/`에 저장한다(README가 링크하는 그림을 덮어쓴다). 저장소 그림을 그대로 두려면 `SHOTS_DIR=<임시 폴더>`를 준다.
 - `room.spec`·`collection.spec`는 `BASE`가 없으면 대역 API(`test/e2e/helpers/`)를 띄운다. `BASE`를 주면 그 서버(`wrangler dev`)에 붙는다.
 - `landing.spec`·`wizard.spec`은 실서버 전용이다. `BASE`가 없으면 각각 `http://127.0.0.1:4404`, `http://127.0.0.1:4403`에 붙는다. `landing.spec`은 읽기만 하고, `wizard.spec`은 devnet 거래를 만들어 플랫폼 SOL을 쓴다.
 - 실서버로 돌리면 DGrid·ElevenLabs 호출과 devnet 거래가 실제로 생긴다(`landing.spec`은 빼고).
@@ -142,8 +148,9 @@ BASE=http://127.0.0.1:4400 node --test --test-timeout=300000 test/e2e/room.spec.
 
 ## 배포
 
-2026-12-07에 아래 순서 그대로 배포했다: https://solive.pokkilab.workers.dev (D1 `solive`, KV `FILES`, secret 7개).
-배포본에서 랜딩 · 방 · 보관함 · 마법사 e2e가 통과했고(31 통과 · 7 대역 전용 건너뜀), devnet paid 거래 3건이 나왔다.
+2026-12-07에 아래 순서 그대로 처음 배포했다: https://solive.pokkilab.workers.dev (D1 `solive`, KV `FILES`, secret 7개).
+첫 배포에서 랜딩 · 방 · 보관함 · 마법사 e2e가 통과했다(31 통과 · 7 대역 전용 건너뜀). 그 뒤 12-09까지 코드를 여러 번 다시
+배포했고(지금 버전 `a60369a2`), 배포본 paid 거래는 6건이다.
 실행한 명령과 서명은 [docs/TEST-RESULTS.md](docs/TEST-RESULTS.md) "배포본"에 있다. 코드만 바뀌었으면 5단계만 다시 한다
 (시드·유료 원본이 바뀌면 3단계도, 키가 바뀌면 그 secret만 4단계로).
 
@@ -156,7 +163,7 @@ BASE=http://127.0.0.1:4400 node --test --test-timeout=300000 test/e2e/room.spec.
    - `DGRID_API_KEY` 대화 모델
    - `ELEVENLABS_API_KEY`, `ELEVENLABS_VOICE_ID` 받아쓰기·목소리
    - `RPC_URL` Workers 요청을 받는 devnet RPC 주소(Helius devnet, 키 포함)
-   - `IP_SALT` 하루 방문자 해시의 salt. 무작위 32바이트를 새로 만든다(판정 R34, [docs/PRIVACY.md](docs/PRIVACY.md))
+   - `IP_SALT` 하루 방문자 해시의 salt. 무작위 32바이트를 새로 만든다([docs/PRIVACY.md](docs/PRIVACY.md))
    ```sh
    npx wrangler secret put PLATFORM_SECRET    # 이름마다 반복
    ```

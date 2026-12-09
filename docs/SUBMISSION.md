@@ -1,6 +1,6 @@
 # 해커톤 지원서 초안
 
-2026 부산 블록체인 해커톤 Track 02 Solana Venture. 제출 양식이 아직 정해지지 않아 길이별로 써 둔다.
+2026 부산 블록체인 해커톤 Track 02 Solana Venture. 제출 양식의 글자 수 제한에 맞춰 고를 수 있게 길이별로 써 두었다.
 글자 수는 공백을 포함해 2026-12-07에 잰 값이다(문장을 고치면 다시 잰다). 거래 숫자(수수료·시간)는 devnet 측정값이고, 근거는 [TEST-RESULTS.md](TEST-RESULTS.md)·[PAYMENTS.md](PAYMENTS.md)에 있다.
 
 ## 한 줄 소개
@@ -63,10 +63,5 @@ Small creators struggle to reach fans abroad, sell directly and share revenue. S
 ## 링크
 
 - 데모: https://solive.pokkilab.workers.dev (devnet. 배포본 결제 예: 솔루미 보이스팩 10 tUSDC → paid [3978…tR45](https://explorer.solana.com/tx/3978u1rGnSb5rTjocTEEAkyLr4Zv4cNK6Sc6KKD4spuM4Lq6g99FoXg2wbZSkTR1edsPH322HKxcDPpecgejtR45?cluster=devnet))
-- 데모 영상: 사용자가 넣는다.
-- 소스 저장소: 공개 여부는 사용자가 정한다.
+- 소스 저장소: https://github.com/ang562112/solive
 - devnet 거래 예: [884C…V8XS](https://explorer.solana.com/tx/884C4sW3im9koXqKwnNdJ3ZoDNNYoiLKs8NUVpr3NLyAJAZa3yCZZyfKTViMhV8wJVrTk71C1JyDjsy6sRDV8XS?cluster=devnet) (로컬 Worker를 거친 솔루미 겨울 보이스팩 주문, 10 tUSDC → 7.00 / 2.50 / 0.50)
-
-## 팀
-
-사용자가 채운다(이름, 역할, 연락처).

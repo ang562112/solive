@@ -14,7 +14,8 @@
 //   node scripts/e2e-pay.mjs --dry-run           through the Worker, no transaction: sign-in → /api/me → order → cancel.
 //   Local Worker: the public devnet RPC refuses workerd's requests (CF-Worker header → 403), so run
 //     node scripts/dev-rpc-proxy.mjs   and   npx wrangler dev --port 4400 --local --persist-to .wrangler/state-4400 --var RPC_URL:<proxy URL>
-//   (local D1 first: npm run db:local && npm run seed:local).
+//   (local D1 first: npm run db:local && npm run seed:local; then node scripts/put-files.mjs --local --persist-to <same
+//   state folder>, or the file download at the end fails with file_missing after the payment has gone through).
 // Direct mode needs .dev.vars (PLATFORM_SECRET, DEMO_BUYER_SECRET; scripts/devnet-setup.mjs makes them) and
 // seed/addresses.json; Worker mode needs DEMO_BUYER_SECRET only (the Worker has the platform key).
 // Prints public addresses, signatures and Explorer links only; secret values are never printed.
